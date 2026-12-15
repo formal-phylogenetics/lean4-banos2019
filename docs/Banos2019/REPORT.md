@@ -29,7 +29,7 @@ Status of the formalization:
   Three statements are proved in corrected forms: Theorem 4, with the nodes of degree two that the contraction leaves in `Ñ` suppressed
   (E14), the second claim of Proposition 7 off the three vertices of the simplex (E9), and Proposition 13 with a
   hypothesis in place of the false step of its proof (E18). Proposition 13 as printed is refuted
-  ([`Banos2019.proposition13_asPrinted_false`](../../Banos2019/Identifiability.lean#L474)).
+  ([`Banos2019.proposition13_asPrinted_false`](../../Banos2019/Identifiability.lean#L475)).
 - **Proved cited results.** Equation (1) and the paper's Propositions 3 and 4, which it takes from Allman, Degnan and
   Rhodes 2011, and the invariance of the concordance factors of a species tree under the root placement, which its
   proofs use in their place (E6). They are stated in [`Banos2019/External/AllmanDegnanRhodes2011/`](../../Banos2019/External/AllmanDegnanRhodes2011) and proved from the
@@ -93,15 +93,15 @@ Status of the formalization:
 | Result | Where the paper uses it | Source | Theorem | Argument |
 | --- | --- | --- | --- | --- |
 | Equation (1): on four taxa, a species tree whose unrooted tree has the split `ab\|cd` with internal edge `t` has the concordance factors `(1 - ⅔e^{-t}, ⅓e^{-t}, ⅓e^{-t})`, for any rooting | Section 4; the computation after Corollary 3; Examples 2–5; Propositions 6 and 10 | Allman, Degnan, Rhodes 2011, Sections 4.1 and 5 | [`External.AllmanDegnanRhodes2011.equation1`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L60) | The source's, in lean4-allman2011: the formulas for the binary rootings, and the nonbinary ones as limits |
-| Proposition 3: for four taxa, the distribution of unrooted gene trees identifies `T⁻` and not `T⁺` | Cited in Lemma 9 and Proposition 5 (E6) | Allman, Degnan, Rhodes 2011, Proposition 3 | [`External.AllmanDegnanRhodes2011.proposition3`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L87) | The source's ([`Allman2011.proposition3`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/85e3e995b5e7a1407cc815a37c57e7d6ee4f8797/Allman2011/FourTaxa/Proposition3.lean#L171)) |
-| Proposition 4: Proposition 3 for species trees that need not be binary | Cited in Lemmas 7 and 9 (E6) | Allman, Degnan, Rhodes 2011, Proposition 11 for Proposition 3 | [`External.AllmanDegnanRhodes2011.proposition4`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L98) | The source's ([`Allman2011.proposition11_proposition3`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/85e3e995b5e7a1407cc815a37c57e7d6ee4f8797/Allman2011/Nonbinary/Proposition11.lean#L66)) |
-| The root placement does not matter: on four taxa, species trees with the same unrooted metric tree have the same distribution of unrooted gene trees | Section 4 ("it is known … [1]"); the steps of Lemmas 7, 9 and Proposition 5 that cite Propositions 3 and 4 (E6) | Allman, Degnan, Rhodes 2011, Theorem 9 for four taxa, and Section 5 | [`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L110) | The source's ([`Allman2011.unrootedDist_eq_iff_four`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/85e3e995b5e7a1407cc815a37c57e7d6ee4f8797/Allman2011/Nonbinary/FourTaxa.lean#L277)) |
-| Two phylogenetic `X`-trees that display the same quartet trees are isomorphic | Theorem 4, base case ("a standard result [22]") | Semple, Steel 2003 | [`External.SempleSteel2003.exists_iso_of_quartets_eq`](../../Banos2019/External/SempleSteel2003/Quartets.lean#L184) | The quartet trees give the splits ([`Phylogenetics.subset_of_forall_displays`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Splits.lean#L737)), and the splits the tree (the Splits Equivalence Theorem, [`Phylogenetics.SplitsEquivalence.xTree_unique`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/SplitsEquivalence.lean#L604)) |
+| Proposition 3: for four taxa, the distribution of unrooted gene trees identifies `T⁻` and not `T⁺` | Cited in Lemma 9 and Proposition 5 (E6) | Allman, Degnan, Rhodes 2011, Proposition 3 | [`External.AllmanDegnanRhodes2011.proposition3`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L87) | The source's ([`Allman2011.proposition3`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/FourTaxa/Proposition3.lean#L171)) |
+| Proposition 4: Proposition 3 for species trees that need not be binary | Cited in Lemmas 7 and 9 (E6) | Allman, Degnan, Rhodes 2011, Proposition 11 for Proposition 3 | [`External.AllmanDegnanRhodes2011.proposition4`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L98) | The source's ([`Allman2011.proposition11_proposition3`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Nonbinary/Proposition11.lean#L66)) |
+| The root placement does not matter: on four taxa, species trees with the same unrooted metric tree have the same distribution of unrooted gene trees | Section 4 ("it is known … [1]"); the steps of Lemmas 7, 9 and Proposition 5 that cite Propositions 3 and 4 (E6) | Allman, Degnan, Rhodes 2011, Theorem 9 for four taxa, and Section 5 | [`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L110) | The source's ([`Allman2011.unrootedDist_eq_iff_four`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Nonbinary/FourTaxa.lean#L277)) |
+| Two phylogenetic `X`-trees that display the same quartet trees are isomorphic | Theorem 4, base case ("a standard result [22]") | Semple, Steel 2003 | [`External.SempleSteel2003.exists_iso_of_quartets_eq`](../../Banos2019/External/SempleSteel2003/Quartets.lean#L184) | The quartet trees give the splits ([`Phylogenetics.subset_of_forall_displays`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Splits.lean#L1074)), and the splits the tree (the Splits Equivalence Theorem, [`Phylogenetics.SplitsEquivalence.xTree_unique`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/SplitsEquivalence.lean#L604)) |
 | Lemma 3: a cycle of a level-1 network has exactly one hybrid node, with both its hybrid edges; a node is on at most one cycle | Throughout, wherever the paper speaks of the hybrid node of a cycle, the cycle `C_v` or the `v`-blocks | Rosselló, Valiente 2009 | [`Banos2019.lemma3`](../../Banos2019/Network/Cycle.lean#L440), [`Banos2019.lemma3_unrooted`](../../Banos2019/Network/Induced.lean#L289) | The formalization's own: the top node of the cycle, and a count of its edges by the node they enter |
 
-The statements of [`Banos2019/External/`](../../Banos2019/External) are in their sources' terms, on species trees ([`Phylogenetics.SpeciesTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Hierarchy/SpeciesTree.lean#L57)).
+The statements of [`Banos2019/External/`](../../Banos2019/External) are in their sources' terms, on species trees ([`Phylogenetics.SpeciesTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Hierarchy/SpeciesTree.lean#L57)).
 The paper applies them to rooted networks without hybrid edges, which may have nodes of indegree and outdegree one;
-[`Banos2019.nmscCF_eq_quartetProb`](../../Banos2019/Quartet/Trees.lean#L824) identifies the concordance factors of such a network with those of its species
+[`Banos2019.nmscCF_eq_quartetProb`](../../Banos2019/Quartet/Trees.lean#L795) identifies the concordance factors of such a network with those of its species
 tree. Propositions 3 and 4 are proved as printed, and no proof uses them (E6).
 
 ### What was read
@@ -120,8 +120,8 @@ Nothing: the formalization is unconditional.
 
 | Fact | Where | In the formalization |
 | --- | --- | --- |
-| The network multispecies coalescent: Kingman's coalescent on each edge, independent inheritance at hybrid nodes, exchangeability of the lineages | Section 4; Theorem 2; Lemmas 7–11 | The library `Phylogenetics` ([`Phylogenetics.NMSC.exchangeability`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/NMSC/Exchangeability.lean#L412); the concordance factors `nmscCF N θ 0`) |
-| The zero set of a real analytic function that is not identically zero is null | Proposition 10 ("contained in a proper sub-variety … has measure zero") | [`AnalyticOnNhd.volume_setOf_eq_zero`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/ForMathlib/Analysis/AnalyticZeroSet.lean#L179), in lean4-phylogenetics |
+| The network multispecies coalescent: Kingman's coalescent on each edge, independent inheritance at hybrid nodes, exchangeability of the lineages | Section 4; Theorem 2; Lemmas 7–11 | The library `Phylogenetics` ([`Phylogenetics.NMSC.exchangeability`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Exchangeability.lean#L418); the concordance factors `nmscCF N θ 0`) |
+| The zero set of a real analytic function that is not identically zero is null | Proposition 10 ("contained in a proper sub-variety … has measure zero") | [`AnalyticOnNhd.volume_setOf_eq_zero`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/ForMathlib/Analysis/AnalyticZeroSet.lean#L179), in lean4-phylogenetics |
 | The preimage of a null set under a surjective affine map is null | Proposition 10 ("ν is linear surjective") | [`MeasureTheory.prod_pi_volume_preimage_sum_coords_null`](../../Banos2019/Basic/MeasureTheory/SumCoordsNull.lean#L26) |
 | A continuous image of a connected set is connected | Proposition 7 | Mathlib |
 
@@ -150,7 +150,7 @@ Definition 4 says: "To see that LSA(Z) is well defined for any Z ⊆ X, note fir
 every pair of nodes u,v ∈ D both lie on a path, we have … a total order on D". For `Z = ∅` the set `D` of the nodes on
 every path from the root to a taxon of `Z` is the set of all nodes, which are not totally ordered, and `LSA(∅)` is not
 defined. Lemma 1 is stated for `Z ⊆ Y ⊆ X` ("for any Z ⊂ X" in (i)). Nothing in the paper uses `LSA(∅)`. The
-formalization states Lemma 1 for nonempty `Z` ([`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L312)).
+formalization states Lemma 1 for nonempty `Z` ([`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L300)).
 
 ### E2. Lemma 1 (ii): two steps
 
@@ -158,7 +158,7 @@ The proof says "If both x1 and x2 had parents below LSA(Z), then x1 has a parent
 x1", and "Let z ∈ Z with z below x1", without argument for either. Both hold. A taxon of `Z` is below each child `xᵢ`
 of `LSA(Z)`: otherwise every path to `Z` would leave `LSA(Z)` through the other child, a lower node on all of them. A
 path from `LSA(Z)` to the other parent of `x₁`, when that parent is below `LSA(Z)`, starts with `e₂`, since through
-`e₁` it would close a directed cycle. [`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L312) has both steps.
+`e₁` it would close a directed cycle. [`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L300) has both steps.
 
 ### E3. Proposition 2: three paths and the level-1 condition
 
@@ -182,7 +182,7 @@ on the path, which a cycle cannot ([`Banos2019.lemma4`](../../Banos2019/Structur
 cycles form a chain, the middle one joined to each of the others through a part of the network that holds no taxon,
 two of the middle cycle's blocks are empty, and the count is `k₁ + k₂ + k₃ − 4`: three 3-cycles joined in a chain by
 single edges, with taxa below their free nodes, leave five nonempty blocks, not six. Since `k₁ + k₂ + k₃ − 4 ≥ 5 > 4`,
-the contradiction and the lemma stand ([`Banos2019.lemma5`](../../Banos2019/Quartet/Reduction.lean#L131), with [`Banos2019.card_add_card_add_card_le_of_cycles`](../../Banos2019/Quartet/CycleBlocks.lean#L560)).
+the contradiction and the lemma stand ([`Banos2019.lemma5`](../../Banos2019/Quartet/Reduction.lean#L132), with [`Banos2019.card_add_card_add_card_le_of_cycles`](../../Banos2019/Quartet/CycleBlocks.lean#L560)).
 
 ### E6. Propositions 3 and 4, as Lemmas 7 and 9 and Proposition 5 use them
 
@@ -215,9 +215,9 @@ fewer cycles, and the proof does not say why they agree for `Q` and `Q̃`; that 
 have isomorphic unrooted metric networks is asserted. Both hold. The formalization reduces the cycles in the order
 `2₁` and `2₃`, `2₂`, `3₁` and 4, `3₂`; the `3₂`-cycle is then the only one (Lemma 6), and the extra terms are
 `1 - e^{-ℓ}`, `e^{-ℓ}` and the indicator of the cherry of the two taxa below the hybrid node, for the length `ℓ` of the
-edge below it, which the isomorphism keeps ([`Banos2019.probLineages_condCF_eq_of_threeTwo`](../../Banos2019/Quartet/Reduction.lean#L2879)). The isomorphisms of the
-reduced networks are [`Banos2019.nonempty_sdMetricIso_reduceNet_deleteArc`](../../Banos2019/Quartet/Reduction.lean#L2758), [`Banos2019.nonempty_sdMetricIso_contractNet`](../../Banos2019/Quartet/Reduction.lean#L2786)
-and [`Banos2019.nonempty_sdMetricIso_disjointNet`](../../Banos2019/Quartet/Reduction.lean#L2834).
+edge below it, which the isomorphism keeps ([`Banos2019.probLineages_condCF_eq_of_threeTwo`](../../Banos2019/Quartet/Reduction.lean#L2880)). The isomorphisms of the
+reduced networks are [`Banos2019.nonempty_sdMetricIso_reduceNet_deleteArc`](../../Banos2019/Quartet/Reduction.lean#L2759), [`Banos2019.nonempty_sdMetricIso_contractNet`](../../Banos2019/Quartet/Reduction.lean#L2787)
+and [`Banos2019.nonempty_sdMetricIso_disjointNet`](../../Banos2019/Quartet/Reduction.lean#L2835).
 
 ### E8. Proposition 6: the reduced trees
 
@@ -277,7 +277,7 @@ from (the second half of E11). The formalization uses that direction ([`Banos201
 "If |X| < 3 there is nothing to prove. The case |X| = 4 follows from Proposition 9, so we assume |X| ≥ 5." The cases
 leave out `|X| = 3`, where, as for `|X| < 3`, there is no set of four taxa and nothing to prove: "< 3" reads as "< 4".
 For `|X| = 4`, Proposition 9 gives only one inclusion: when `X ∉ S`, that `N⁻` has no 4-cycle needs Proposition 10.
-The argument for `|X| ≥ 5` uses no bound on `|X|`, and the formalization applies it to every `X` ([`Banos2019.lemma14`](../../Banos2019/Identifiability.lean#L66);
+The argument for `|X| ≥ 5` uses no bound on `|X|`, and the formalization applies it to every `X` ([`Banos2019.lemma14`](../../Banos2019/Identifiability.lean#L67);
 Section 7).
 
 ### E14. Theorem 4: the network `Ñ`
@@ -292,7 +292,7 @@ construction of the paper does (Definitions 5, 10 and 13, and the gluing step of
 in N2 with s2 in N1 and suppressing that node"), and as Figure 23's `Ñ` shows. arXiv v1 says "suppressing all 2- and
 3-cycles", where suppressing a cycle means contracting it (TeX l. 331). Allman, Baños, Garrote-López and Rhodes 2024
 restate the theorem (their Theorem 2, "Baños 2019, Theorem 4") with "suppressing degree-2 nodes", and for `|X| ≥ 4`. The
-formalization's `Ñ` suppresses them ([`Banos2019.Model.SDNetwork.tilde`](../../palomar/Banos2019/Challenge.lean#L343), [`Banos2019.theorem4`](../../Banos2019/Identifiability.lean#L223)), and the Challenge's
+formalization's `Ñ` suppresses them ([`Banos2019.Model.SDNetwork.tilde`](../../palomar/Banos2019/Challenge.lean#L343), [`Banos2019.theorem4`](../../Banos2019/Identifiability.lean#L224)), and the Challenge's
 [`Banos2019Challenge.fig17_fig18_tilde`](../../palomar/Banos2019/Challenge.lean#L660) checks that `Ñ` still tells a 4-cycle from a `3₂`-cycle.
 
 ### E15. Theorem 4: the base case
@@ -343,7 +343,7 @@ only for generic parameters (Theorem 3): that is Corollary 4, which the formal p
 k-cycle for k ≥ 4" uses Lemma 12 without citing it. The last step, "Thus by Proposition 7, C_v has size 3 and at least
 two of a, b, c, d descend from v", miscites Proposition 7, which says where the concordance factors of a `3₂`-cycle
 lie: the size three follows from the three blocks of `C_v` that hold taxa of `s`, and the two taxa below `v` from the
-definition of a `3₂`-cycle ([`Banos2019.proposition12`](../../Banos2019/Identifiability.lean#L271)).
+definition of a `3₂`-cycle ([`Banos2019.proposition12`](../../Banos2019/Identifiability.lean#L272)).
 
 ### E18. Proposition 13 is false as printed
 
@@ -353,7 +353,7 @@ but not the BC property. Then the v-block containing e is the v-hybrid block." T
 Q⁻_abcd and the 3-cycle in Q⁻_abce have to have the same hybrid edges, otherwise the level-1 condition would be
 violated" (TeX l. 1231). The `3₂`-cycle of `Q⁻_abce` can come from another cycle of `N⁻`.
 
-Counterexample ([`Banos2019.proposition13_asPrinted_false`](../../Banos2019/Identifiability.lean#L474)): the network with the edges `r → a`, `r → t`, `t → p`,
+Counterexample ([`Banos2019.proposition13_asPrinted_false`](../../Banos2019/Identifiability.lean#L475)): the network with the edges `r → a`, `r → t`, `t → p`,
 `t → u`, `p → e`, `p → u`, `u → w`, `w → x`, `w → y`, `x → b`, `x → v`, `y → c`, `y → v`, `v → d`.
 
 - It is binary and level-1, with a 3-cycle `t, p, u` (hybrid node `u`) and a 4-cycle `C_v = {wx, xv, wy, yv}`
@@ -371,9 +371,9 @@ hypothesis never holds: with a 4-cycle in `Q⁻_ijke` the Big Cycle property hol
 with neither a 4-cycle nor a `3₂`-cycle the Cycle property fails (Proposition 8); with a `3₂`-cycle it fails whenever
 the edge below the hybrid node is longer than `log(3/2)`, an open set of parameters.
 
-The corrected statement, [`Banos2019.proposition13`](../../Banos2019/Identifiability.lean#L359), makes the false step a hypothesis: no cycle of `N⁻` other than `C_v`
+The corrected statement, [`Banos2019.proposition13`](../../Banos2019/Identifiability.lean#L360), makes the false step a hypothesis: no cycle of `N⁻` other than `C_v`
 has two of `i, j, k, e` below its hybrid node and three of them, one of those two, in distinct blocks
-([`Banos2019.OnlyThreeTwoSource`](../../Banos2019/Identifiability.lean#L323)). A `3₂`-cycle of `Q⁻_ijke` always comes from such a cycle
+([`Banos2019.OnlyThreeTwoSource`](../../Banos2019/Identifiability.lean#L324)). A `3₂`-cycle of `Q⁻_ijke` always comes from such a cycle
 ([`Banos2019.exists_cycle_of_hasThreeTwoCycle`](../../Banos2019/Identify/QuartetCycles.lean#L1758)), so the hypothesis is exactly the paper's step. With it, the proof is the
 paper's (Section 7). The maintainer agreed to this correction.
 
@@ -406,21 +406,21 @@ construction of case 5 (i) handles it ([`Banos2019.trek_mainStep`](../../Banos20
 
 | Where | Missing hypothesis | Counterexample without it | In the formalization |
 | --- | --- | --- | --- |
-| Definition 4, Lemma 1 | `Z ≠ ∅` | `LSA(∅)` is undefined (E1) | [`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L312) assumes `Z.Nonempty` |
+| Definition 4, Lemma 1 | `Z ≠ ∅` | `LSA(∅)` is undefined (E1) | [`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L300) assumes `Z.Nonempty` |
 | Proposition 1 | `\|Z\| ≥ 2` | With one taxon, `LSA(Z)` is a leaf, which Definition 5 cannot suppress, and `(N⁺_Z)⁻` is undefined | [`Banos2019.proposition1`](../../Banos2019/Network/Induced.lean#L665) takes at least two taxa |
 
 ### Corrections of statements
 
 - Theorem 4: `Ñ` with the nodes of degree two left by the contraction suppressed (E14).
 - Proposition 7: the second claim for the points of `I` other than the vertices of the simplex (E9).
-- Proposition 13: the hypothesis [`Banos2019.OnlyThreeTwoSource`](../../Banos2019/Identifiability.lean#L323) in place of the false step of the proof (E18); the
+- Proposition 13: the hypothesis [`Banos2019.OnlyThreeTwoSource`](../../Banos2019/Identifiability.lean#L324) in place of the false step of the proof (E18); the
   printed statement is refuted.
 
 ## 5. Redundant hypotheses
 
 | Result | Hypothesis that is not needed | Lean |
 | --- | --- | --- |
-| Theorem 2 | The level-1 condition: the library's theorem, [`Phylogenetics.NMSC.nmscCF_inducedNetwork`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/NMSC/Induced.lean#L76), holds for every phylogenetic network with valid parameters | [`Banos2019.theorem2`](../../Banos2019/Quartet/Reduction.lean#L243) keeps the paper's hypotheses |
+| Theorem 2 | The level-1 condition: the library's theorem, [`Phylogenetics.NMSC.nmscCF_inducedNetwork`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Induced.lean#L76), holds for every phylogenetic network with valid parameters | [`Banos2019.theorem2`](../../Banos2019/Quartet/Reduction.lean#L244) keeps the paper's hypotheses |
 | Proposition 11 | The Big Cycle property: with a 4-cycle, the quartet tree that pairs the taxa of non-adjacent blocks always has the strictly smallest concordance factor (equation (8)) | [`Banos2019.proposition11`](../../Banos2019/CycleProperty.lean#L959) keeps the hypothesis |
 
 ## 6. How the formalization reads the paper
@@ -476,19 +476,19 @@ Section 3, not here.
 | Result | The paper's argument | The formalization's | Why | E-item |
 | --- | --- | --- | --- | --- |
 | Lemmas 7 and 9, the root on the cycle; Proposition 5, the base case | Cites Propositions 3 and 4 for the equality of the concordance factors of species trees with the same unrooted metric tree | The same argument, with the root-placement invariance of Allman, Degnan, Rhodes 2011 ([`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L110)) in place of the cited statements | Gap: the cited statements do not give the step | E6 |
-| Lemma 8, `K = 3` | Conditions on `𝔇`, whether the lineage of `d` is in the first coalescent event, and uses exchangeability for `𝔇 = 0` and `𝔇 = 1` | Exchangeability of the three lineages at `v`, once ([`Phylogenetics.NMSC.cherryMass_eq_third`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/NMSC/Symmetry.lean#L262)) | Representation: the model gives the distribution of gene tree topologies, not the order of coalescent events, and `𝔇` is not defined in it | – |
+| Lemma 8, `K = 3` | Conditions on `𝔇`, whether the lineage of `d` is in the first coalescent event, and uses exchangeability for `𝔇 = 0` and `𝔇 = 1` | Exchangeability of the three lineages at `v`, once ([`Phylogenetics.NMSC.cherryMass_eq_third`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Symmetry.lean#L262)) | Representation: the model gives the distribution of gene tree topologies, not the order of coalescent events, and `𝔇` is not defined in it | – |
 | Lemma 13 | Cites Lemma 12, a generic statement, at given parameters | The direction of Lemma 12's proof that holds for all parameters: Proposition 9 and the correspondence of cycles | Gap | E12 |
 | Lemma 14 | Cases `\|X\| < 3`, `\|X\| = 4` by Proposition 9, and `\|X\| ≥ 5` | The argument for `\|X\| ≥ 5`, for every `X` | Gap: `\|X\| = 3` is not covered, and Proposition 9 gives one inclusion | E13 |
 | Proposition 12 | Proposition 8 gives a `3₂`-cycle; Proposition 7 gives the size and the taxa below `v` | Corollary 4 gives the `3₂`-cycle; Lemma 12 excludes a size of four or more; the type `3₂` gives the rest | Gap: Proposition 8 also allows a 4-cycle, and Proposition 7 does not give the step | E17 |
-| Proposition 13 | Fixes the order of the cycle (Theorem 4) and, in its labels, that `{a, b, c, d}` and `{e, b, c, d}` determine the same hybrid node (Lemma 13), then claims that the two quartet networks have the same hybrid edges | That claim is the hypothesis [`Banos2019.OnlyThreeTwoSource`](../../Banos2019/Identifiability.lean#L323); the two taxa of the hybrid block are read from the `3₂`-cycle, without the preparations | The step is false, and the statement is corrected | E18 |
+| Proposition 13 | Fixes the order of the cycle (Theorem 4) and, in its labels, that `{a, b, c, d}` and `{e, b, c, d}` determine the same hybrid node (Lemma 13), then claims that the two quartet networks have the same hybrid edges | That claim is the hypothesis [`Banos2019.OnlyThreeTwoSource`](../../Banos2019/Identifiability.lean#L324); the two taxa of the hybrid block are read from the `3₂`-cycle, without the preparations | The step is false, and the statement is corrected | E18 |
 | Lemma 17, case 5 (ii) | Takes `w` on `Px` without loss of generality | The case of `w` on `Py` only, by the construction of case 5 (i) | Gap: the two cases are not symmetric | E19 |
 
 Not counted as departures:
 
-- Theorem 2 is the library's [`Phylogenetics.NMSC.nmscCF_inducedNetwork`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/NMSC/Induced.lean#L76). Like the paper's proof, it conditions on the
+- Theorem 2 is the library's [`Phylogenetics.NMSC.nmscCF_inducedNetwork`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Induced.lean#L76). Like the paper's proof, it conditions on the
   lineages at the LSA of `s` and uses their exchangeability, applied to the four lineages at once rather than after
   conditioning on the rooted shape of the gene tree. Observation 1 enters it on forests of lineages
-  ([`Phylogenetics.NMSC.cherryMass_of_mem`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/NMSC/Symmetry.lean#L200)).
+  ([`Phylogenetics.NMSC.cherryMass_of_mem`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Symmetry.lean#L200)).
 - In Proposition 10, the zero-set lemma for analytic functions, applied to `f ∘ η`, stands for the paper's two steps
   (`f⁻¹(V)` lies in a proper subvariety; `η` is biholomorphic). The maps `ν`, `η` and `f` are the paper's
   ([`Banos2019.cf_eq_fig17`](../../Banos2019/CycleProperty.lean#L695), [`Banos2019.volume_fig17_eq_null`](../../Banos2019/CycleProperty.lean#L772)).
@@ -509,27 +509,27 @@ from prior work that its proof uses:
 | Result | Lean | Results from prior work used |
 | --- | --- | --- |
 | Definition 1 | [`Banos2019.isBinaryRootedNetwork_iff`](../../Banos2019/Network/Rooted.lean#L45) | – |
-| Definition 2 | [`Banos2019.isMetricNetwork_iff`](../../Banos2019/Network/Rooted.lean#L229) | – |
-| Definition 4 | [`Banos2019.isLeastStableAncestor_iff_def4`](../../Banos2019/Network/Rooted.lean#L290) | – |
-| Lemma 1 | [`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L312) | – |
-| Lemma 2 | [`Banos2019.lemma2`](../../Banos2019/Network/Rooted.lean#L441) | – |
+| Definition 2 | [`Banos2019.isMetricNetwork_iff`](../../Banos2019/Network/Rooted.lean#L217) | – |
+| Definition 4 | [`Banos2019.isLeastStableAncestor_iff_def4`](../../Banos2019/Network/Rooted.lean#L278) | – |
+| Lemma 1 | [`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L300) | – |
+| Lemma 2 | [`Banos2019.lemma2`](../../Banos2019/Network/Rooted.lean#L429) | – |
 | Proposition 1 | [`Banos2019.proposition1`](../../Banos2019/Network/Induced.lean#L665), [`Banos2019.proposition1_metric`](../../Banos2019/Network/Induced.lean#L678) | – |
 | Lemma 3 | [`Banos2019.lemma3`](../../Banos2019/Network/Cycle.lean#L440), [`Banos2019.lemma3_unrooted`](../../Banos2019/Network/Induced.lean#L289) | – |
 | Proposition 2 | [`Banos2019.proposition2`](../../Banos2019/Structure.lean#L46) | – |
 | Lemma 4 | [`Banos2019.lemma4`](../../Banos2019/Structure.lean#L431) | – |
 | Corollary 1 | [`Banos2019.corollary1`](../../Banos2019/Structure.lean#L491) | – |
-| Lemma 5 | [`Banos2019.lemma5`](../../Banos2019/Quartet/Reduction.lean#L131) | – |
-| Lemma 6 | [`Banos2019.lemma6`](../../Banos2019/Quartet/Reduction.lean#L182) | – |
-| Observation 1 | [`Banos2019.observation1`](../../Banos2019/Quartet/Reduction.lean#L200) | – |
-| Theorem 2 | [`Banos2019.theorem2`](../../Banos2019/Quartet/Reduction.lean#L243) | – |
-| Lemma 7 | [`Banos2019.lemma7`](../../Banos2019/Quartet/Reduction.lean#L1056) | root placement |
-| Lemma 8 | [`Banos2019.lemma8`](../../Banos2019/Quartet/Reduction.lean#L1126) | – |
-| Corollary 2 | [`Banos2019.corollary2`](../../Banos2019/Quartet/Reduction.lean#L1296) | root placement |
-| Lemma 9 | [`Banos2019.lemma9`](../../Banos2019/Quartet/Reduction.lean#L2213) | root placement |
-| Lemma 10 | [`Banos2019.lemma10`](../../Banos2019/Quartet/Reduction.lean#L2245) | – |
-| Lemma 11 | [`Banos2019.lemma11`](../../Banos2019/Quartet/Reduction.lean#L2334) | – |
-| Proposition 5 | [`Banos2019.proposition5`](../../Banos2019/Quartet/Reduction.lean#L3317) | root placement |
-| Corollary 3 | [`Banos2019.corollary3`](../../Banos2019/Quartet/Reduction.lean#L3351) | root placement |
+| Lemma 5 | [`Banos2019.lemma5`](../../Banos2019/Quartet/Reduction.lean#L132) | – |
+| Lemma 6 | [`Banos2019.lemma6`](../../Banos2019/Quartet/Reduction.lean#L183) | – |
+| Observation 1 | [`Banos2019.observation1`](../../Banos2019/Quartet/Reduction.lean#L201) | – |
+| Theorem 2 | [`Banos2019.theorem2`](../../Banos2019/Quartet/Reduction.lean#L244) | – |
+| Lemma 7 | [`Banos2019.lemma7`](../../Banos2019/Quartet/Reduction.lean#L1057) | root placement |
+| Lemma 8 | [`Banos2019.lemma8`](../../Banos2019/Quartet/Reduction.lean#L1127) | – |
+| Corollary 2 | [`Banos2019.corollary2`](../../Banos2019/Quartet/Reduction.lean#L1297) | root placement |
+| Lemma 9 | [`Banos2019.lemma9`](../../Banos2019/Quartet/Reduction.lean#L2214) | root placement |
+| Lemma 10 | [`Banos2019.lemma10`](../../Banos2019/Quartet/Reduction.lean#L2246) | – |
+| Lemma 11 | [`Banos2019.lemma11`](../../Banos2019/Quartet/Reduction.lean#L2335) | – |
+| Proposition 5 | [`Banos2019.proposition5`](../../Banos2019/Quartet/Reduction.lean#L3318) | root placement |
+| Corollary 3 | [`Banos2019.corollary3`](../../Banos2019/Quartet/Reduction.lean#L3352) | root placement |
 | Examples 2–5 | [`Banos2019.example2`](../../Banos2019/Quartet/Examples.lean#L553), [`Banos2019.example3`](../../Banos2019/Quartet/Examples.lean#L622), [`Banos2019.example4`](../../Banos2019/Quartet/Examples.lean#L673), [`Banos2019.example5`](../../Banos2019/Quartet/Examples.lean#L723) | equation (1), root placement |
 | Proposition 6 | [`Banos2019.proposition6`](../../Banos2019/CycleProperty.lean#L154) | equation (1), root placement |
 | Example 6 | [`Banos2019.example6`](../../Banos2019/Quartet/Examples.lean#L853) | equation (1), root placement |
@@ -543,13 +543,13 @@ from prior work that its proof uses:
 | Proposition 11 | [`Banos2019.proposition11`](../../Banos2019/CycleProperty.lean#L959) | equation (1), root placement |
 | Lemma 12 | [`Banos2019.lemma12`](../../Banos2019/CycleProperty.lean#L1071) | equation (1), root placement |
 | Lemma 13 | [`Banos2019.lemma13`](../../Banos2019/CycleProperty.lean#L1113) | equation (1), root placement |
-| Lemma 14 | [`Banos2019.lemma14`](../../Banos2019/Identifiability.lean#L66) | equation (1), root placement |
-| Lemma 15 | [`Banos2019.lemma15`](../../Banos2019/Identifiability.lean#L91) | equation (1), root placement |
-| Lemma 16 | [`Banos2019.lemma16`](../../Banos2019/Identifiability.lean#L125) | equation (1), root placement |
-| Theorem 4 | [`Banos2019.theorem4`](../../Banos2019/Identifiability.lean#L223) | equation (1), root placement, Semple–Steel |
-| Proposition 12 | [`Banos2019.proposition12`](../../Banos2019/Identifiability.lean#L271) | equation (1), root placement |
-| Proposition 13, corrected | [`Banos2019.proposition13`](../../Banos2019/Identifiability.lean#L359) | equation (1), root placement |
-| Proposition 13 as printed is false | [`Banos2019.proposition13_asPrinted_false`](../../Banos2019/Identifiability.lean#L474) | equation (1), root placement |
+| Lemma 14 | [`Banos2019.lemma14`](../../Banos2019/Identifiability.lean#L67) | equation (1), root placement |
+| Lemma 15 | [`Banos2019.lemma15`](../../Banos2019/Identifiability.lean#L92) | equation (1), root placement |
+| Lemma 16 | [`Banos2019.lemma16`](../../Banos2019/Identifiability.lean#L126) | equation (1), root placement |
+| Theorem 4 | [`Banos2019.theorem4`](../../Banos2019/Identifiability.lean#L224) | equation (1), root placement, Semple–Steel |
+| Proposition 12 | [`Banos2019.proposition12`](../../Banos2019/Identifiability.lean#L272) | equation (1), root placement |
+| Proposition 13, corrected | [`Banos2019.proposition13`](../../Banos2019/Identifiability.lean#L360) | equation (1), root placement |
+| Proposition 13 as printed is false | [`Banos2019.proposition13_asPrinted_false`](../../Banos2019/Identifiability.lean#L475) | equation (1), root placement |
 | Lemma 17 | [`Banos2019.lemma17`](../../Banos2019/Network/Induced.lean#L544) | – |
 
 The cited results, [`External.AllmanDegnanRhodes2011.proposition3`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L87) and [`External.AllmanDegnanRhodes2011.proposition4`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L98)
@@ -660,7 +660,7 @@ model. It is the same kind of question for other data; neither paper cites the o
 
 No formalization of the paper, or of its main results, was found outside this collection. In the collection,
 [lean4-phylogenetics](https://github.com/formal-phylogenetics/lean4-phylogenetics) holds the network multispecies coalescent, Theorem 2
-in the general form of Section 5 ([`Phylogenetics.NMSC.nmscCF_inducedNetwork`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/NMSC/Induced.lean#L76)), and the concordance factors of four taxa
+in the general form of Section 5 ([`Phylogenetics.NMSC.nmscCF_inducedNetwork`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Induced.lean#L76)), and the concordance factors of four taxa
 in distinct components of one cycle of a level-1 network; this formalization builds on them.
 [lean4-allman2011](https://github.com/formal-phylogenetics/lean4-allman2011) formalizes the source of Section 2. NANUQ, which builds on
 this paper, is formalized in [lean4-nanuq](https://github.com/formal-phylogenetics/lean4-nanuq), whose proofs do not use this

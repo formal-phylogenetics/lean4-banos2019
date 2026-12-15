@@ -95,14 +95,10 @@ theorem treeOfClusters_eq_iff (hX : Fintype.card X = 4) {B C : Finset X} (hB : #
     · exact treeOfClusters_compl (by omega) (fun h => by rw [h, card_univ] at hB; omega)
         (card_pos.1 (by omega))
 
-/-- On four taxa, the taxa of a quartet tree are all the taxa. -/
-theorem taxa_eq_univ (hX : Fintype.card X = 4) (r : QuartetTree X) : r.taxa = univ :=
-  eq_univ_of_card r.taxa (by rw [r.card_taxa, hX])
-
 /-- On four taxa, the cherries of a quartet tree are `B` and `Bᶜ`. -/
 theorem val_eq_pair_compl (hX : Fintype.card X = 4) (r : QuartetTree X) {B : Finset X}
     (hB : B ∈ r.val) : r.val = {B, Bᶜ} := by
-  rw [r.eq_pair_of_mem hB, taxa_eq_univ hX, ← compl_eq_univ_sdiff]
+  rw [r.eq_pair_of_mem hB, QuartetTree.taxa_eq_univ hX, ← compl_eq_univ_sdiff]
 
 /-- On four taxa, the unrooted tree with the split `C | Cᶜ` (`#C = 2`) displays the quartet tree `r`
 exactly when it is the unrooted tree of the split of `r`, with the cherry `B` of `r` on one side. -/
@@ -113,7 +109,7 @@ theorem displays_treeOfClusters_iff (hX : Fintype.card X = 4) (r : QuartetTree X
   have hBc : #Bᶜ = 2 := by rw [card_compl, hX, hB2]
   rw [treeOfClusters_eq_iff hX hB2 hC]
   unfold Displays
-  simp only [taxa_eq_univ hX, inter_univ, val_eq_pair_compl hX r hB, mem_insert, mem_singleton]
+  simp only [r.taxa_eq_univ hX, inter_univ, val_eq_pair_compl hX r hB, mem_insert, mem_singleton]
   constructor
   · rintro ⟨A, hA, rfl | rfl⟩
     · rcases (mem_treeOfClusters_iff hX hB2 hC).1 hA with h | h

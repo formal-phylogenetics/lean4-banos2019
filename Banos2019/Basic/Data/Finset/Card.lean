@@ -5,8 +5,7 @@ public import Mathlib.Data.Finset.Card
 /-!
 # Sets of four elements
 
-* `Finset.card_four_of_ne`, `Finset.injOn_four`: four distinct elements make a set of four, on which
-  a map with four distinct values is injective.
+* `Finset.injOn_four`: a map taking four elements to four distinct values is injective on them.
 * `Finset.exists_ne_mem_of_card_four_subset_insert`: four elements of `insert a T` include two
   distinct elements of `T`.
 -/
@@ -16,12 +15,6 @@ public import Mathlib.Data.Finset.Card
 namespace Finset
 
 variable {α β : Type*} [DecidableEq α]
-
-/-- Four distinct elements make a set of four. -/
-theorem card_four_of_ne {a b c d : α} (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c)
-    (hbd : b ≠ d) (hcd : c ≠ d) : #({a, b, c, d} : Finset α) = 4 := by
-  rw [card_insert_of_notMem (by simp [hab, hac, had]), card_insert_of_notMem (by simp [hbc, hbd]),
-    card_pair hcd]
 
 /-- A map taking four elements to four distinct values is injective on them. -/
 theorem injOn_four {f : α → β} {a b c d : α} (hab : f a ≠ f b) (hac : f a ≠ f c) (had : f a ≠ f d)

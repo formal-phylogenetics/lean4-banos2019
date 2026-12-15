@@ -2,7 +2,7 @@ module
 
 public import Banos2019.Bridge.Model
 public import Banos2019.Quartet.Trees
-public import Banos2019.Basic.Data.Set.Card
+public import Phylogenetics.ForMathlib.Data.Set.Card
 
 /-!
 # Equation (1) on an explicit quartet tree, on the Challenge's definitions

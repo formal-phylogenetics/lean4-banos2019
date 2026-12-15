@@ -311,7 +311,7 @@ theorem cutAt_iff_of_tree (hM : M.IsPhylogenetic) (ht : ∀ e, ¬ M.IsHybridArc 
         exact reaches_source_of_reaches_target ht htg hne
     · intro hfe
       rw [hfe]
-      have := not_reaches_source hM e
+      have := hM.not_reaches_target_source e
       exact fun h => this (h.2 .refl)
   constructor
   · rintro ⟨T, hT, hAT⟩

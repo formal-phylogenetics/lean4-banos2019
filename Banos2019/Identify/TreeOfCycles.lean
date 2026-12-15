@@ -699,13 +699,13 @@ theorem exists_isLeafNode_of_isTree {V E : Type*} [Finite V] [Finite E]
     {G : DirectedMultigraph V E} (hG : G.IsTree) [Nonempty V] : ∃ w, IsLeafNode G w := by
   rcases subsingleton_or_nontrivial V with hV | hV
   · obtain ⟨w⟩ := ‹Nonempty V›
-    exact ⟨w, fun e _ _ _ => absurd (Subsingleton.elim _ _) (isTree_source_ne_target hG e)⟩
+    exact ⟨w, fun e _ _ _ => absurd (Subsingleton.elim _ _) (hG.source_ne_target e)⟩
   · have := Fintype.ofFinite V
     obtain ⟨w, hw⟩ := hG.toSimpleGraph_isTree.exists_vert_degree_one_of_nontrivial
     refine ⟨w, ?_⟩
     have h1 : degree G w = 1 := by
       rw [← isTree_ncard_neighborSet hG w, SimpleGraph.ncard_neighborSet, hw]
-    rw [degree_eq_ncard_incident (isTree_source_ne_target hG)] at h1
+    rw [degree_eq_ncard_incident hG.source_ne_target] at h1
     obtain ⟨e₀, he₀⟩ := Set.ncard_eq_one.1 h1
     rw [IsLeafNode, he₀]
     exact Set.subsingleton_singleton
@@ -826,7 +826,7 @@ theorem not_isLeafNode_mk_of_two {s₁ s₂ : {u // IsBranch (coreNet H) (coreCy
     exact hi₂.imp (congrArg (Quot.mk _)) (congrArg (Quot.mk _))
   have hd : d₁ = d₂ := congrArg Subtype.val (hleaf hT₁ hT₂)
   subst hd
-  have hloopT := isTree_source_ne_target hT ⟨d₁, hn₁⟩
+  have hloopT := hT.source_ne_target ⟨d₁, hn₁⟩
   rcases hi₁ with h₁ | h₁ <;> rcases hi₂ with h₂ | h₂
   · exact hs (h₁.symm.trans h₂)
   · exact hloopT ((congrArg (Quot.mk _) h₁).trans (hcl.trans (congrArg (Quot.mk _) h₂).symm))
@@ -872,7 +872,7 @@ theorem not_isLeafNode_mk_of_notMem (s : {u // IsBranch (coreNet H) (coreCycleNo
   subst hd
   have := suppressExcept_source_eq_target_of_ne ⟨d₁, hd₁⟩ hgd₁ hgd₂
     (fun h => hne (congrArg Subtype.val h)) s.2 (hinc g₁ hg₁ h₁) (hinc g₂ hg₂ h₂)
-  exact isTree_source_ne_target hT ⟨⟨d₁, hd₁⟩, hn₁⟩ (congrArg (Quot.mk _) this)
+  exact hT.source_ne_target ⟨⟨d₁, hd₁⟩, hn₁⟩ (congrArg (Quot.mk _) this)
 
 end Tree
 

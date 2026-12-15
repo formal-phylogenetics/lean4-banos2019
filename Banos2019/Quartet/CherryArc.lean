@@ -326,7 +326,7 @@ theorem jointCF_cherry_one (hN : N.IsPhylogenetic) (hc : IsCut N r) {θ : Metric
       simp only [liftInj, ite_true, mem_union]
       exact Or.inr (mem_insert_self _ _)
     rw [cherryMass_of_mem hN hθ ⟨le_rfl, zero_le_one⟩ hv hmem (card_pair hab)
-      (by rw [taxa_eq_univ hX q]; exact subset_univ _)]
+      (by rw [q.taxa_eq_univ hX]; exact subset_univ _)]
   · intro t _ ht
     split_ifs with h1'
     · rw [arcLaw_cherry hN hc hθ hab hbelow hr harcs]

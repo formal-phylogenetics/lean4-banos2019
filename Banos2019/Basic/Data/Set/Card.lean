@@ -15,7 +15,6 @@ public import Mathlib.Algebra.BigOperators.Finprod
   with four.
 * `Set.ncard_nontrivialClasses_subtype_lt`: restricting an equivalence relation to a set that meets
   one of its classes with at least two elements in a single element leaves fewer such classes.
-* `Set.ncard_setOf_eq_card_filter`: the size of a set of elements of `Fin n` as a finset.
 -/
 
 @[expose] public section
@@ -125,9 +124,5 @@ theorem ncard_nontrivialClasses_subtype_lt [Finite α] (R : α → α → Prop)
         Set.ncard_le_ncard (by rintro _ ⟨B, hB, rfl⟩; exact hmaps B hB)
     _ < _ := Set.ncard_sdiff_singleton_lt_of_mem
         (show {y | R x y} ∈ {B : Set α | (∃ a, B = {b | R a b}) ∧ B.Nontrivial} from ⟨⟨x, rfl⟩, hP⟩)
-
-theorem ncard_setOf_eq_card_filter {n : ℕ} (p : Fin n → Prop) [DecidablePred p] :
-    {a | p a}.ncard = (Finset.univ.filter p).card := by
-  rw [Set.ncard_eq_toFinset_card', Set.toFinset_ofPred]
 
 end Set

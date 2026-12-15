@@ -110,12 +110,6 @@ theorem reaches_total (ht : ∀ e, ¬ N.IsHybridArc e) {u v w : V} (hu : N.graph
       subst hef
       exact ih (he1 ▸ hf1 ▸ hvc)
 
-omit [Fintype V] [Fintype E] [Fintype X] [DecidableEq X] in
-/-- The target of an arc does not reach its source. -/
-theorem not_reaches_source (hN : N.IsPhylogenetic) (e : E) :
-    ¬ N.graph.Reaches (N.graph.target e) (N.graph.source e) := fun h =>
-  hN.acyclic _ (Relation.TransGen.head' ⟨e, rfl, rfl⟩ h)
-
 omit [Fintype V] [DecidableEq X] in
 /-- Without hybrid arcs, the clusters of two children of a vertex are disjoint. -/
 theorem disjoint_treeCluster (hN : N.IsPhylogenetic) (ht : ∀ e, ¬ N.IsHybridArc e) {e f : E}
@@ -127,7 +121,7 @@ theorem disjoint_treeCluster (hN : N.IsPhylogenetic) (ht : ∀ e, ¬ N.IsHybridA
     have hne : N.graph.target e ≠ N.graph.target f := fun h' => hef (arc_eq_of_target_eq ht h')
     have := reaches_source_of_reaches_target ht h hne
     rw [← hs] at this
-    exact not_reaches_source hN e this
+    exact hN.not_reaches_target_source e this
   rw [Finset.disjoint_left]
   intro x hxe hxf
   rcases reaches_total ht (mem_treeCluster.1 hxe) (mem_treeCluster.1 hxf) with h | h
@@ -143,15 +137,7 @@ omit [Fintype V] [Fintype E] [DecidableEq X] in
 theorem treeCluster_root (hN : N.IsPhylogenetic) : treeCluster N N.root = univ :=
   eq_univ_of_forall fun _ => mem_treeCluster.2 (hN.root_reaches _)
 
-omit [Fintype V] [Fintype X] [DecidableEq X] in
-/-- A leaf reaches only itself. -/
-theorem eq_of_leaf_reaches (hN : N.IsPhylogenetic) {x : X} {w : V}
-    (h : N.graph.Reaches (N.leaf x) w) : w = N.leaf x := by
-  rcases Relation.ReflTransGen.cases_head h with h' | ⟨c, ⟨e, he, -⟩, -⟩
-  · exact h'.symm
-  · exact absurd he ((N.graph.outdegree_eq_zero_iff _).1 ((hN.leaves _).2 ⟨x, rfl⟩) e)
-
-omit [Fintype V] [DecidableEq X] in
+omit [Fintype V] [Fintype E] [DecidableEq X] in
 theorem treeCluster_leaf (hN : N.IsPhylogenetic) (x : X) : treeCluster N (N.leaf x) = {x} := by
   ext y
   rw [mem_treeCluster, mem_singleton]
@@ -257,21 +243,6 @@ section Suppress
 
 variable {N : RootedNetwork V E X}
 
-omit [Fintype V] [Fintype E] [Fintype X] [DecidableEq X] in
-/-- A path of the suppressed network is a path of the network. -/
-theorem reaches_of_suppress_reaches (hN : N.IsPhylogenetic) {u v : {v // ¬ N.IsChainVertex v}}
-    (h : (N.suppress hN).graph.Reaches u v) : N.graph.Reaches u.1 v.1 := by
-  induction h with
-  | refl => exact .refl
-  | @tail a b _ hab ih =>
-    obtain ⟨e, rfl, rfl⟩ := hab
-    exact (ih.tail ⟨e.1, rfl, rfl⟩).trans (chainReach_chainEnd hN _).reaches
-
-omit [Fintype V] [Fintype E] [Fintype X] [DecidableEq X] in
-theorem suppress_reaches_iff (hN : N.IsPhylogenetic) (u v : {v // ¬ N.IsChainVertex v}) :
-    (N.suppress hN).graph.Reaches u v ↔ N.graph.Reaches u.1 v.1 :=
-  ⟨reaches_of_suppress_reaches hN, suppress_reaches_of_reaches hN u v⟩
-
 omit [Fintype V] [Fintype E] [DecidableEq X] in
 /-- The cluster of a vertex in the suppressed network is its cluster in the network. -/
 theorem treeCluster_suppress (hN : N.IsPhylogenetic) (v : {v // ¬ N.IsChainVertex v}) :
@@ -355,9 +326,9 @@ theorem suppress_not_isHybridArc (hN : N.IsPhylogenetic) (ht : ∀ e, ¬ N.IsHyb
       rcases Relation.ReflTransGen.cases_tail (chainReach_chainEnd hN (N.graph.target g.1)).reaches
         with h | ⟨c, -, d, -, hd⟩
       · rw [h]
-        exact NMSC.target_ne_root hN _
+        exact hN.target_ne_root _
       · rw [← hd]
-        exact NMSC.target_ne_root hN _
+        exact hN.target_ne_root _
     have h1 : N.graph.indegree (chainEnd hN (N.graph.target g.1)) = 1 :=
       le_antisymm (indegree_le_one ht _) (hN.nonroot_indegree _ hw)
     have hfg' : chainEnd hN (N.graph.target f.1) = chainEnd hN (N.graph.target g.1) :=
@@ -636,7 +607,7 @@ theorem geneTreeDist_eq_hierarchyNetwork_of_eq_one (hK : K.IsPhylogenetic)
       · obtain ⟨v, rfl⟩ := mem_treeClusters.1 hA
         by_cases hv : v = K.root
         · refine ⟨K.graph.target p, ?_⟩
-          rw [hψv _ (NMSC.target_ne_root hK p)]
+          rw [hψv _ (hK.target_ne_root p)]
           congr 2
           rw [hcp, hv, treeCluster_root hK]
         · exact ⟨v, hψv v hv⟩
@@ -651,7 +622,7 @@ theorem geneTreeDist_eq_hierarchyNetwork_of_eq_one (hK : K.IsPhylogenetic)
   have hinjT : ∀ e f, e ≠ p → f ≠ p →
       treeCluster K (K.graph.target e) = treeCluster K (K.graph.target f) → e = f :=
     fun e f _ _ h => arc_eq_of_target_eq ht (treeCluster_injOn hK ht hc
-      (Or.inl (NMSC.target_ne_root hK e)) (Or.inl (NMSC.target_ne_root hK f)) h)
+      (Or.inl (hK.target_ne_root e)) (Or.inl (hK.target_ne_root f)) h)
   have hφ : Function.Bijective φ := by
     refine ⟨fun e f h => ?_, fun y => ?_⟩
     · by_cases he : e = p <;> by_cases hf : f = p
@@ -709,8 +680,8 @@ theorem geneTreeDist_eq_hierarchyNetwork_of_eq_one (hK : K.IsPhylogenetic)
       targetP := fun u => by
         cases u
         rw [hfEp]
-        refine (hfVv _ (NMSC.target_ne_root hK p) _ ?_).symm
-        rw [hψv _ (NMSC.target_ne_root hK p)]
+        refine (hfVv _ (hK.target_ne_root p) _ ?_).symm
+        rw [hψv _ (hK.target_ne_root p)]
         congr 2
       source₁ := fun a => by
         obtain ⟨hep, hcl⟩ := hfEa a
@@ -721,8 +692,8 @@ theorem geneTreeDist_eq_hierarchyNetwork_of_eq_one (hK : K.IsPhylogenetic)
         rw [← hcl, parentCluster_treeCluster hK ht hc (Or.inl (hsrc _ hep))]
       target₁ := fun a => by
         obtain ⟨-, hcl⟩ := hfEa a
-        refine (hfVv _ (NMSC.target_ne_root hK _) _ ?_).symm
-        rw [hψv _ (NMSC.target_ne_root hK _)]
+        refine (hfVv _ (hK.target_ne_root _) _ ?_).symm
+        rw [hψv _ (hK.target_ne_root _)]
         congr 2
       root := hfV0.symm
       not_target_root := fun a h => a.2 (congrArg Subtype.val h)

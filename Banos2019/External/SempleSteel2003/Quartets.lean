@@ -100,7 +100,7 @@ theorem compl_mem_splitSides [Finite W] (hX : IsXTree T φ) {A : Set X}
     refine ⟨⟨y, hy⟩, s(a, b), hab, y, ?_⟩
     rw [edgeSide_eq_sideOf]
     exact sideOf_eq_of_reachable hy
-  rcases reachable_deleteEdges_or hX.isTree.1 a b (φ x) with h | h
+  rcases hX.isTree.1.reachable_or_reachable_deleteEdges a b (φ x) with h | h
   · exact key hab h
   · rw [Sym2.eq_swap]
     exact key hab.symm (by rw [Sym2.eq_swap]; exact h)

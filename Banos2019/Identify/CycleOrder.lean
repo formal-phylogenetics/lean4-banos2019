@@ -2,6 +2,7 @@ module
 
 public import Banos2019.Identify.Blocks
 public import Banos2019.Basic.Data.Finset.Card
+public import Phylogenetics.ForMathlib.Data.Finset.Card
 
 /-!
 # The order of the blocks around a cycle of `N⁻` (Baños 2019, Lemma 16)

@@ -20,6 +20,7 @@ leaf (`isGlued_cut`), the second by an explicit gluing onto the part of `Q` not 
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Phylogenetics.NMSC Finset
+open Phylogenetics.NMSC.Chain (atRoot atRoot_root atRoot_of_ne)
 open scoped Classical
 
 namespace Banos2019

@@ -1,6 +1,7 @@
 module
 
 public import Banos2019.Quartet.Contract
+public import Phylogenetics.NMSC.Level1.Basic
 
 /-!
 # The lineages at a hybrid node (Baños 2019, Section 5, Lemmas 9 and 11)
@@ -24,6 +25,7 @@ and `h₂` injected at their sources, and nothing at or below `v` (`hybInj`).
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Phylogenetics.NMSC Finset
+open Phylogenetics.NMSC.Chain (atRoot atRoot_root atRoot_of_ne)
 open scoped Classical
 
 namespace Banos2019
@@ -289,10 +291,6 @@ theorem card_roots_forestBelow_singleton_le {F : Finset (Finset X)} {R : Finset 
       hBD).symm
   rw [key B hB, key C hC]
 
-omit [Fintype X] in
-theorem forestBelow_empty_right (F : Finset (Finset X)) : forestBelow F ∅ = ∅ := by
-  simp [forestBelow]
-
 /-- The polynomial in `γ` of the split of a forest `G` between two arcs `h₁`, `h₂`. -/
 def hybridPoly (G : Finset (Finset X)) (ℓ₁ ℓ₂ : ℝ) (W : Finset (Finset X) → Finset (Finset X) → ℝ)
     (γ : ℝ) : ℝ :=
@@ -322,7 +320,7 @@ theorem hybridPoly_eq {G : Finset (Finset X)} (hG : IsGoodForest G) (h2 : #(root
     fun ℓ t => kingmanTransition_of_card_roots_le_one isForest_empty (by simp [roots]) ℓ t
   have hall : forestBelow G (roots G) = G := by
     have := (forestBelow_union hG (empty_subset (roots G))).1
-    rwa [forestBelow_empty_right, empty_union, sdiff_empty] at this
+    rwa [forestBelow_empty, empty_union, sdiff_empty] at this
   -- the sums over the forests at the tops of the arcs, when each part has at most one root
   have hsum : ∀ A B : Finset (Finset X), (∀ ℓ t, kingmanTransition ℓ A t = if t = A then 1 else 0) →
       (∀ ℓ t, kingmanTransition ℓ B t = if t = B then 1 else 0) →
@@ -359,7 +357,7 @@ theorem hybridPoly_eq {G : Finset (Finset X)} (hG : IsGoodForest G) (h2 : #(root
       intro γ
       unfold hybridPoly
       rw [hr, powerset_empty, sum_singleton, empty_sdiff, card_empty, pow_zero, pow_zero, one_mul,
-        one_mul, forestBelow_empty_right, hsum ∅ ∅ hK0 hK0]
+        one_mul, forestBelow_empty, hsum ∅ ∅ hK0 hK0]
     rw [hP, hP, hP, h0 hG0]
     ring
   · -- one root
@@ -373,7 +371,7 @@ theorem hybridPoly_eq {G : Finset (Finset X)} (hG : IsGoodForest G) (h2 : #(root
       intro γ
       unfold hybridPoly
       rw [hR, hps R, sum_pair (by simp), sdiff_empty, Finset.sdiff_self, card_empty,
-        card_singleton, forestBelow_empty_right, hGR, hsum ∅ G hK0 hK1, hsum G ∅ hK1 hK0]
+        card_singleton, forestBelow_empty, hGR, hsum ∅ G hK0 hK1, hsum G ∅ hK1 hK0]
       ring
     rw [hP, hP, hP, (h1 h).1, (h1 h).2]
     ring
@@ -411,7 +409,7 @@ theorem hybridPoly_eq {G : Finset (Finset X)} (hG : IsGoodForest G) (h2 : #(root
       rw [hR, sum_powerset_insert (by simpa using hne), hps R₂, sum_pair (by simp),
         sum_pair (by simp)]
       rw [insert_empty, sdiff_empty, hd₁, hd₂, Finset.sdiff_self, card_empty, card_singleton,
-        card_singleton, card_pair hne, forestBelow_empty_right, ← hR, hall, hsumL, hsumR,
+        card_singleton, card_pair hne, forestBelow_empty, ← hR, hall, hsumL, hsumR,
         hsum _ _ (hK₂ · ·) (hK₁ · ·), hsum _ _ (hK₁ · ·) (hK₂ · ·)]
       ring
     rw [hP, hP, hP, h2' R₁ R₂ hne hR, h2' R₂ R₁ (Ne.symm hne) (by rw [hR, pair_comm])]
@@ -425,7 +423,7 @@ theorem hybridPoly_one_root {G : Finset (Finset X)} (hG : IsGoodForest G) (h1 : 
     fun ℓ t => kingmanTransition_of_card_roots_le_one isForest_empty (by simp [roots]) ℓ t
   have hall : forestBelow G (roots G) = G := by
     have := (forestBelow_union hG (empty_subset (roots G))).1
-    rwa [forestBelow_empty_right, empty_union, sdiff_empty] at this
+    rwa [forestBelow_empty, empty_union, sdiff_empty] at this
   have hsum : ∀ A B : Finset (Finset X), (∀ ℓ t, kingmanTransition ℓ A t = if t = A then 1 else 0) →
       (∀ ℓ t, kingmanTransition ℓ B t = if t = B then 1 else 0) →
       ∑ t₁, ∑ t₂, kingmanTransition ℓ₁ A t₁ * kingmanTransition ℓ₂ B t₂ * W t₁ t₂ = W A B := by
@@ -447,7 +445,7 @@ theorem hybridPoly_one_root {G : Finset (Finset X)} (hG : IsGoodForest G) (h1 : 
     exact kingmanTransition_forestBelow_singleton hG hRm ℓ t
   unfold hybridPoly
   rw [hR, hps R, sum_pair (by simp), sdiff_empty, Finset.sdiff_self, card_empty,
-    card_singleton, forestBelow_empty_right, hGR, hsum ∅ G hK0 hK1, hsum G ∅ hK1 hK0]
+    card_singleton, forestBelow_empty, hGR, hsum ∅ G hK0 hK1, hsum G ∅ hK1 hK0]
   ring
 
 /-- The polynomial for a forest with two roots: both on `h₁`, both on `h₂`, or one on each. -/
@@ -461,7 +459,7 @@ theorem hybridPoly_two_roots {G : Finset (Finset X)} (hG : IsGoodForest G) {R₁
     fun ℓ t => kingmanTransition_of_card_roots_le_one isForest_empty (by simp [roots]) ℓ t
   have hall : forestBelow G (roots G) = G := by
     have := (forestBelow_union hG (empty_subset (roots G))).1
-    rwa [forestBelow_empty_right, empty_union, sdiff_empty] at this
+    rwa [forestBelow_empty, empty_union, sdiff_empty] at this
   have hsum : ∀ A B : Finset (Finset X), (∀ ℓ t, kingmanTransition ℓ A t = if t = A then 1 else 0) →
       (∀ ℓ t, kingmanTransition ℓ B t = if t = B then 1 else 0) →
       ∑ t₁, ∑ t₂, kingmanTransition ℓ₁ A t₁ * kingmanTransition ℓ₂ B t₂ * W t₁ t₂ = W A B := by
@@ -520,7 +518,7 @@ theorem hybridPoly_two_roots {G : Finset (Finset X)} (hG : IsGoodForest G) {R₁
     rw [hR, sum_powerset_insert (by simpa using hne), hps R₂, sum_pair (by simp),
       sum_pair (by simp)]
     rw [insert_empty, sdiff_empty, hd₁, hd₂, Finset.sdiff_self, card_empty, card_singleton,
-      card_singleton, card_pair hne, forestBelow_empty_right, ← hR, hall, hsumL, hsumR,
+      card_singleton, card_pair hne, forestBelow_empty, ← hR, hall, hsumL, hsumR,
       hsum _ _ (hK₂ · ·) (hK₁ · ·), hsum _ _ (hK₁ · ·) (hK₂ · ·)]
     ring
   rw [hP, hP, hP]

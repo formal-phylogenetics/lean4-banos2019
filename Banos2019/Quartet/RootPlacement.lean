@@ -44,6 +44,7 @@ above an edge of length `ℓ`. They are the star tree (`S = univ`) and the tree 
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Phylogenetics.NMSC Finset
+open Phylogenetics.NMSC.Chain (atRoot atRoot_root atRoot_of_ne)
 open scoped Classical
 
 namespace Banos2019

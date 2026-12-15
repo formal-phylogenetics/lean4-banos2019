@@ -114,26 +114,14 @@ theorem IsBinaryRootedNetwork.indegree_add_outdegree_le {N : RootedNetwork V E X
 /-- A node of a binary rooted network has indegree at most two. -/
 theorem IsBinaryRootedNetwork.indegree_le_two {N : RootedNetwork V E X}
     (hN : IsBinaryRootedNetwork N) (v : V) :
-    N.graph.indegree v ≤ 2 := by
-  by_cases hr : v = N.root
-  · rw [hr, hN.1.root_indegree]
-    norm_num
-  by_cases h0 : N.graph.outdegree v = 0
-  · obtain ⟨x, rfl⟩ := (hN.1.leaves v).mp h0
-    rw [hN.1.leaf_indegree]
-    norm_num
-  · have := hN.2.2 v hr h0
-    omega
+    N.graph.indegree v ≤ 2 :=
+  indegree_le_two_of_isBinary hN.1 hN.2 v
 
 /-- A node of a binary rooted network has outdegree at most two. -/
 theorem IsBinaryRootedNetwork.outdegree_le_two {N : RootedNetwork V E X}
     (hN : IsBinaryRootedNetwork N) (v : V) :
-    N.graph.outdegree v ≤ 2 := by
-  by_cases hr : v = N.root
-  · rw [hr, hN.2.1]
-  have := hN.1.nonroot_indegree v hr
-  have := hN.indegree_add_outdegree_le v
-  omega
+    N.graph.outdegree v ≤ 2 :=
+  outdegree_le_two_of_isBinary hN.1 hN.2 v
 
 /-- The arcs entering a node of indegree two are the two given distinct arcs entering it. -/
 theorem eq_or_eq_of_indegree_eq_two {N : RootedNetwork V E X} [Finite E] {v : V}

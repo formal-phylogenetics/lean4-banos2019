@@ -29,13 +29,12 @@ section Triple
 
 variable {X : Type*} [DecidableEq X] {a b c d : X}
 
-theorem Distinct4.card_insert_eq (h : Distinct4 a b c d) : #({a, b, c, d} : Finset X) = 4 := by
-  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := h
-  rw [card_insert_of_notMem (by simp [hab, hac, had]), card_insert_of_notMem (by simp [hbc, hbd]),
-    card_pair hcd]
+theorem Distinct4.card_insert_eq (h : Distinct4 a b c d) : #({a, b, c, d} : Finset X) = 4 :=
+  let ⟨hab, hac, had, hbc, hbd, hcd⟩ := h
+  Finset.card_four_of_ne hab hac had hbc hbd hcd
 
 theorem distinct4_of_card_insert_eq (h : #({a, b, c, d} : Finset X) = 4) : Distinct4 a b c d :=
-  ne_of_card_four h
+  Finset.ne_of_card_four h
 
 omit [DecidableEq X] in
 /-- Four distinct taxa, listed. -/

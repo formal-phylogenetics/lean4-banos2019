@@ -5,6 +5,7 @@ public import Phylogenetics.NMSC.Glue
 public import Phylogenetics.NMSC.InducedAbove
 public import Phylogenetics.NMSC.Symmetry
 public import Phylogenetics.NMSC.Witness
+public import PhyloNetwork.NMSCChain.AtRoot
 
 /-!
 # Conditioning on the lineages at a vertex (Baños 2019, Section 5)
@@ -43,6 +44,7 @@ isomorphic parts below cut vertices have the same law there (`NMSC.rootDist_cong
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Phylogenetics.NMSC Finset
+open Phylogenetics.NMSC.Chain (atRoot atRoot_root atRoot_of_ne)
 open scoped Classical
 
 namespace Banos2019
@@ -54,16 +56,6 @@ variable {V E X : Type*} [Fintype V] [Fintype E] [Fintype X]
 section AtRoot
 
 variable {V' E' : Type*} [Fintype V'] [Fintype E'] (M : RootedNetwork V' E' X)
-
-/-- The forest `F` injected at the root, and nothing elsewhere. -/
-def atRoot (F : Finset (Finset X)) : V' → Finset (Finset X) := fun w => if w = M.root then F else ∅
-
-omit [Fintype V'] [Fintype E'] [Fintype X] in
-theorem atRoot_root (F : Finset (Finset X)) : atRoot M F M.root = F := ite_eq_left rfl
-
-omit [Fintype V'] [Fintype E'] [Fintype X] in
-theorem atRoot_of_ne (F : Finset (Finset X)) {w : V'} (hw : w ≠ M.root) : atRoot M F w = ∅ :=
-  ite_eq_right hw
 
 omit [Fintype V'] in
 /-- An allocation of the empty forest puts the empty forest on every arc into the vertex. -/
@@ -876,14 +868,10 @@ section FourTaxa
 variable {N : RootedNetwork V E X} {θ : MetricData E} {ρ : ℝ}
 
 omit [Fintype V] [Fintype E] in
-theorem taxa_eq_univ (hX : Fintype.card X = 4) (q : QuartetTree X) : q.taxa = univ :=
-  eq_univ_of_card _ (by rw [q.card_taxa, hX])
-
-omit [Fintype V] [Fintype E] in
 /-- On four taxa, a rooted tree displays the quartet tree `q` when a cherry of `q` is a cluster. -/
 theorem displays_unroot_iff_of_four (hX : Fintype.card X = 4) (q : QuartetTree X)
     (G : Finset (Finset X)) : Displays (unroot G) q ↔ ∃ B ∈ q.val, B ∈ G := by
-  rw [displays_unroot_iff, taxa_eq_univ hX]
+  rw [NMSC.displays_unroot_iff, QuartetTree.taxa_eq_univ hX]
   refine exists_congr fun B => and_congr_right fun hB => ?_
   simp only [traceForest, inter_univ, mem_image, mem_filter]
   constructor
@@ -902,7 +890,7 @@ theorem sum_displays_injDist (hX : Fintype.card X = 4) (inj : V → Finset (Fins
 /-- On four taxa, the concordance factor of `q` is the mass of `q` for the lineages of all taxa. -/
 theorem cf_eq_cherryMass (hN : N.IsPhylogenetic) (hθ : N.IsMetric θ) (hX : Fintype.card X = 4)
     (q : QuartetTree X) : cf N θ q = cherryMass N θ 0 (taxaInj N univ) q := by
-  rw [cf, nmscCF_eq_cherryMass hN hθ ⟨le_rfl, zero_le_one⟩, taxa_eq_univ hX]
+  rw [cf, nmscCF_eq_cherryMass hN hθ ⟨le_rfl, zero_le_one⟩, QuartetTree.taxa_eq_univ hX]
 
 /-- **Three lineages in a forest at a vertex, the fourth taxon elsewhere**: a cluster of two
 lineages of the forest decides the quartet tree; without one, the three quartet trees are equally
@@ -912,7 +900,7 @@ theorem cherryMass_eq_quartetValue (hN : N.IsPhylogenetic) (hθ : N.IsMetric θ)
     (hinj : ValidInj inj) {w : V} {d : X} (hlin : lineages (inj w) = univ.erase d)
     (hother : ∀ u, u ≠ w → ∀ A ∈ inj u, A = {d}) (hd : ∃ u, d ∈ lineages (inj u))
     (q : QuartetTree X) : cherryMass N θ ρ inj q = quartetValue q (inj w) := by
-  have hqt := taxa_eq_univ hX q
+  have hqt := q.taxa_eq_univ hX
   unfold quartetValue
   by_cases h : ∃ C ∈ inj w, #C = 2
   · rw [ite_eq_left h]
@@ -1178,7 +1166,7 @@ theorem eq_empty_of_historyWeight_ne_zero_of_inheritance_eq_zero (hN : N.IsPhylo
     {θ : MetricData E} (h0 : θ.inheritance h = 0) {bot top : E → Finset (Finset X)}
     (hw : historyWeight N θ 0 bot top ≠ 0) : bot h = ∅ ∧ top h = ∅ := by
   unfold historyWeight at hw
-  have hv : N.graph.target h ∈ univ.erase N.root := mem_erase.2 ⟨target_ne_root hN h, mem_univ _⟩
+  have hv : N.graph.target h ∈ univ.erase N.root := mem_erase.2 ⟨hN.target_ne_root h, mem_univ _⟩
   have ha := prod_ne_zero_iff.1 (left_ne_zero_of_mul hw) _ hv
   have hk := prod_ne_zero_iff.1 (right_ne_zero_of_mul hw) h (mem_univ _)
   have hb : bot h = ∅ := by

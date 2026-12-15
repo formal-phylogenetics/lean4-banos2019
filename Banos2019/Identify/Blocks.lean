@@ -2,6 +2,7 @@ module
 
 public import Banos2019.Identify.HybridBlock
 public import Banos2019.Basic.Data.Finset.Card
+public import Phylogenetics.ForMathlib.Data.Finset.Card
 
 /-!
 # The blocks of a cycle of `N⁻` (Baños 2019, Sections 3, 7 and 8)

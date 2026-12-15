@@ -39,13 +39,6 @@ section MultigraphTree
 
 variable {V E : Type*} {G : DirectedMultigraph V E}
 
-/-- An edge of a multigraph tree is not a loop. -/
-theorem isTree_source_ne_target (hG : G.IsTree) (e : E) : G.source e ≠ G.target e := by
-  intro h
-  refine hG.2 e ?_
-  rw [h]
-  exact .refl
-
 /-- Two edges of a multigraph tree with the same ends are the same edge. -/
 theorem isTree_eq_of_joins (hG : G.IsTree) {e e' : E} {u w : V} (he : Joins G e u w)
     (he' : Joins G e' u w) : e = e' := by
@@ -145,7 +138,7 @@ theorem isTree_ncard_neighborSet [Finite E] (hG : G.IsTree) (u : V) :
     ext w
     constructor
     · rintro ⟨e, he, rfl⟩
-      refine toSimpleGraph_adj_of_joins (hj e he) fun h => isTree_source_ne_target hG e ?_
+      refine toSimpleGraph_adj_of_joins (hj e he) fun h => hG.source_ne_target e ?_
       rcases hj e he with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
       · rw [h₁, h₂, h]
       · rw [h₁, h₂, h]
@@ -159,8 +152,8 @@ theorem isTree_ncard_neighborSet [Finite E] (hG : G.IsTree) (u : V) :
       have := hj e heI
       rcases he with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩ <;> rcases this with ⟨k₁, k₂⟩ | ⟨k₁, k₂⟩
       · rw [← k₂, h₂]
-      · exact absurd (h₁.trans k₂.symm) (isTree_source_ne_target hG e)
-      · exact absurd (k₁.trans h₂.symm) (isTree_source_ne_target hG e)
+      · exact absurd (h₁.trans k₂.symm) (hG.source_ne_target e)
+      · exact absurd (k₁.trans h₂.symm) (hG.source_ne_target e)
       · rw [← k₁, h₁]
   rw [← himg, hinj.ncard_image]
   have hI : I = {e | G.target e = u} ∪ {e | G.source e = u} := by
@@ -171,7 +164,7 @@ theorem isTree_ncard_neighborSet [Finite E] (hG : G.IsTree) (u : V) :
   · rfl
   · rw [Set.disjoint_left]
     intro e h₁ h₂
-    exact isTree_source_ne_target hG e (h₂.trans h₁.symm)
+    exact hG.source_ne_target e (h₂.trans h₁.symm)
 
 end MultigraphTree
 
@@ -197,7 +190,7 @@ theorem nonempty_sdIso_of_iso {G : SemidirectedNetwork V E X} {G' : Semidirected
     (hf : ∀ x, f (G.leaf x) = G'.leaf x) : Nonempty (SDIso G G') := by
   have hex : ∀ e, ∃ e', Joins G'.graph e' (f (G.graph.source e)) (f (G.graph.target e)) := fun e =>
     exists_joins_of_toSimpleGraph_adj (f.map_adj_iff.2
-      (toSimpleGraph_adj_of_joins (Or.inl ⟨rfl, rfl⟩) (isTree_source_ne_target hG e)))
+      (toSimpleGraph_adj_of_joins (Or.inl ⟨rfl, rfl⟩) (hG.source_ne_target e)))
   choose m hm using hex
   have hbij : Function.Bijective m := by
     constructor
@@ -210,7 +203,7 @@ theorem nonempty_sdIso_of_iso {G : SemidirectedNetwork V E X} {G' : Semidirected
       · exact Or.inr ⟨f.injective k₂.symm, f.injective k₁.symm⟩
     · intro e'
       obtain ⟨e, he⟩ := exists_joins_of_toSimpleGraph_adj (f.symm.map_adj_iff.2
-        (toSimpleGraph_adj_of_joins (Or.inl ⟨rfl, rfl⟩) (isTree_source_ne_target hG' e')))
+        (toSimpleGraph_adj_of_joins (Or.inl ⟨rfl, rfl⟩) (hG'.source_ne_target e')))
       refine ⟨e, isTree_eq_of_joins hG' (hm e) ?_⟩
       rcases he with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
       · rw [h₁, h₂, RelIso.apply_symm_apply, RelIso.apply_symm_apply]
@@ -294,7 +287,7 @@ theorem exists_displays_splitFinset [Fintype X] [DecidableEq X] [Finite W] (hX :
       have : n ∈ T.neighborSet (φ a) := by rw [hn]; exact Set.mem_singleton _
       exact this
     have hfar : ∀ y, y ≠ a → (T.deleteEdges {s(φ a, n)}).Reachable n (φ y) := fun y hy =>
-      (reachable_deleteEdges_or hT.1 (φ a) n (φ y)).resolve_left fun h =>
+      (hT.1.reachable_or_reachable_deleteEdges (φ a) n (φ y)).resolve_left fun h =>
         hy (hinj (eq_of_reachable_deleteEdges_of_ncard_eq_one (hleaf a) hadj h))
     exact key _ _ _ hadj (.refl _) (hfar b hab) (hfar c hac) (hfar d had) rfl
   intro m
@@ -315,7 +308,7 @@ theorem exists_displays_splitFinset [Fintype X] [DecidableEq X] [Finite W] (hX :
       ∃ n, T.Adj v n ∧ n ≠ u ∧ (T.deleteEdges {s(v, n)}).Reachable n (φ y) := by
     intro y hy
     have hne : v ≠ φ y := fun h => hv ⟨y, h.symm⟩
-    obtain ⟨n, hn, hny⟩ := exists_adj_reachable_deleteEdges hT.1 hne
+    obtain ⟨n, hn, hny⟩ := hT.1.exists_adj_reachable_deleteEdges hne
     refine ⟨n, hn, ?_, hny⟩
     rintro rfl
     rw [Sym2.eq_swap] at hny
@@ -523,7 +516,7 @@ theorem exists_isChain_mem [Finite V] [Finite E] (hK : K.graph.IsTree) (P : Set 
       · exact Or.inr (hj ▸ h)
       · exact Or.inl (hj ▸ h)
     obtain ⟨f, hfe, hf⟩ :=
-      exists_ne_incident_of_degree_eq_two hdeg (isTree_source_ne_target hK (e j)) hinc
+      exists_ne_incident_of_degree_eq_two hdeg (hK.source_ne_target (e j)) hinc
     -- the other end `z` of `f`
     set z := if K.graph.source f = p (Fin.last k) then K.graph.target f else K.graph.source f
       with hz_def
@@ -584,8 +577,8 @@ theorem exists_isChain_mem [Finite V] [Finite E] (hK : K.graph.IsTree) (P : Set 
       exact Or.inl ⟨rfl, rfl⟩
     · fin_cases i <;> fin_cases j
       · rfl
-      · exact absurd h (isTree_source_ne_target hK g)
-      · exact absurd h.symm (isTree_source_ne_target hK g)
+      · exact absurd h (hK.source_ne_target g)
+      · exact absurd h.symm (hK.source_ne_target g)
       · rfl
   obtain ⟨k₁, p₁, e₁, hk₁, hP₁, hin₁, hg₁, -, hb₁⟩ := hext _ 1 _ _ rfl one_pos hg0
     (fun i hi0 hil => by fin_cases i <;> simp_all) ⟨0, rfl⟩
@@ -796,8 +789,8 @@ being the first or the last edge of its chain. -/
 theorem degree_suppress [Finite V] [Finite E] (hK : K.graph.IsTree) (u : {u // IsBranch K ∅ u}) :
     degree (suppress K).graph u = degree K.graph u.1 := by
   have hT := suppress_isTree hdir hK
-  rw [degree_eq_ncard_incident (isTree_source_ne_target hT),
-    degree_eq_ncard_incident (isTree_source_ne_target hK)]
+  rw [degree_eq_ncard_incident hT.source_ne_target,
+    degree_eq_ncard_incident hK.source_ne_target]
   symm
   choose ch hch hmem using exists_isChain_mem hK (∅ : Set V)
   refine Set.ncard_congr (fun g _ => (⟨ch g, hch g⟩ : {c : Set E // IsChain K ∅ c})) ?_ ?_ ?_
@@ -810,7 +803,7 @@ theorem degree_suppress [Finite V] [Finite E] (hK : K.graph.IsTree) (u : {u // I
     set r := chainRep K ∅ (hch g)
     obtain ⟨i, hi⟩ : g ∈ Set.range r.e := by rw [r.range_eq]; exact hmem g
     obtain ⟨i', hi'⟩ : g' ∈ Set.range r.e := by rw [r.range_eq, heq']; exact hmem g'
-    have hne : r.p 0 ≠ r.p (Fin.last r.k) := fun h => isTree_source_ne_target hT ⟨ch _, hch _⟩
+    have hne : r.p 0 ≠ r.p (Fin.last r.k) := fun h => hT.source_ne_target ⟨ch _, hch _⟩
       (Subtype.ext (by rw [suppress_source_val hdir, suppress_target_val hdir]; exact h))
     have h1 := r.isChainOf.val_of_incident u.2 (i := i) (by rw [hi]; exact hg)
     have h2 := r.isChainOf.val_of_incident u.2 (i := i') (by rw [hi']; exact hg')
@@ -1158,7 +1151,7 @@ theorem contract_degree_of_mem [Finite E] (hloop : ∀ e, G.graph.source e ≠ G
     have h2 : e' ∈ ({e₀} : Set E) := he₀ ▸ he'
     rw [Set.mem_singleton_iff] at h1 h2
     rw [h1, h2]
-  have hloopT := isTree_source_ne_target hT
+  have hloopT := hT.source_ne_target
   rw [degree_eq_ncard_incident hloopT, ← ncard_cycleNodes hC]
   refine Set.ncard_congr (fun e _ => if G.graph.source e.1 ∈ cycleNodes G.graph C then
     G.graph.source e.1 else G.graph.target e.1) ?_ ?_ ?_

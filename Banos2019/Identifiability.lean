@@ -6,6 +6,7 @@ public import Banos2019.Identify.Counterexample
 public import Banos2019.Identify.BlocksFromS
 public import Banos2019.Identify.TildeInduction
 public import Banos2019.Basic.Data.Finset.Card
+public import Phylogenetics.ForMathlib.Data.Finset.Card
 
 /-!
 # Identifying cycles in networks (Baños 2019, Sections 8 and 9)

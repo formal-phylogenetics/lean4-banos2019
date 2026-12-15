@@ -43,6 +43,7 @@ itself. Its concordance factors are `cf Q θ`, a function on the quartet trees.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Phylogenetics.NMSC Finset
+open Phylogenetics.NMSC.Chain (atRoot atRoot_root atRoot_of_ne)
 open scoped Classical
 
 namespace Banos2019
@@ -867,7 +868,7 @@ theorem cf_deleteArc_eq_contract_of_root_mem (hQ : IsLSAQuartet Q θ) (hcyc : Is
     · intro hxd
       exact ⟨_, hbelow₀ x hxd, mem_lineages_taxaInj.2 ⟨mem_univ _, rfl⟩⟩
   have hDq : ∀ D : Finset X, D ⊆ q.taxa := fun D => by
-    rw [taxa_eq_univ hX q]
+    rw [q.taxa_eq_univ hX]
     exact subset_univ _
   by_cases hC2 : ∃ D ∈ t', #D = 2
   · -- `K' = 1`: the coalescence below the top of `g` decides the quartet tree in both networks
@@ -936,7 +937,7 @@ theorem cf_deleteArc_eq_contract_of_root_mem (hQ : IsLSAQuartet Q θ) (hcyc : Is
       (liftInj (contractRooted Q (· = C)) g₀ (taxaInj (contractRooted Q (· = C)) univ) t') q =
         External.AllmanDegnanRhodes2011.quartetProb (cladeSpeciesTree univ hU 1 one_pos) q := by
     rw [cherryMass_liftInj_single hN₀ hθ₀ hcz₀ rfl huniqz₀ hdz₀ hinj₀ q, hJ₀]
-    exact cherryMass_atRoot_eq_quartetProb_univ hX hN₀.acyclic (NMSC.target_ne_root hN₀) _ 0 hU q
+    exact cherryMass_atRoot_eq_quartetProb_univ hX hN₀.acyclic hN₀.target_ne_root _ 0 hU q
   -- in `Q⊕ ∖ b`: the lineage of `d` up to the source of `a`, and the three others at `w`
   have hinj₁ : ∀ u, (deleteArc Q b).graph.Reaches v u →
       liftInj (deleteArc Q b) ⟨g, hgb⟩ (taxaInj (deleteArc Q b) univ) t' u =
@@ -1014,7 +1015,7 @@ theorem cf_deleteArc_eq_contract_of_root_mem (hQ : IsLSAQuartet Q θ) (hcyc : Is
   rw [cherryMass_liftInj_single hN₁ hθ₁ hcv₁ hta₁ huniqa₁ hdv₁ hinj₁ q, hcond₀]
   rcases hab' with ⟨har, -⟩ | ⟨haw, -⟩
   · -- the hybrid edge of `Q⊕ ∖ b` leaves the root: the tree `((a,b,c):ℓ,d)`
-    rw [cherryMass_rootArc_eq_quartetProb_erase hX hN₁.acyclic (NMSC.target_ne_root hN₁) hfs₁
+    rw [cherryMass_rootArc_eq_quartetProb_erase hX hN₁.acyclic hN₁.target_ne_root hfs₁
       huniqf₁ h1f₁ (hθ.2 f) le_rfl hinjJ₁ hS₃
       (by rw [htf₁, hJ₁, ite_eq_left rfl, ite_eq_right fun h => hwr (h.trans har), union_empty,
         ht'])
@@ -1022,7 +1023,7 @@ theorem cf_deleteArc_eq_contract_of_root_mem (hQ : IsLSAQuartet Q θ) (hcyc : Is
       q]
     exact quartetProb_cladeSpeciesTree_erase hX d hS₃ _ _ hU 1 one_pos q
   · -- the hybrid edge of `Q⊕ ∖ b` leaves `w`: the star tree
-    exact cherryMass_rootArc_eq_quartetProb_univ hX hN₁.acyclic (NMSC.target_ne_root hN₁) hfs₁
+    exact cherryMass_rootArc_eq_quartetProb_univ hX hN₁.acyclic hN₁.target_ne_root hfs₁
       huniqf₁ h1f₁ le_rfl hinjJ₁ hU (by rw [htf₁, hJ₁, ite_eq_left rfl, ite_eq_left haw.symm, hall])
       ((hJ₁ Q.root).trans
         (by rw [ite_eq_right (Ne.symm hwr), ite_eq_right fun h => hwr (h.trans haw).symm,
@@ -1401,7 +1402,7 @@ theorem cf_eq_of_two_two_of_split (hQ : IsLSAQuartet Q θ) (hC : InducesCycleTyp
     isNormalized_withPair hθ.isNormalized hne (hh₂.trans hh₁.symm) (fun f hf hf₁ hf₂ =>
       absurd (hpar f (hf.trans hh₁)) (by tauto)) γ'
   have hX := hQ.card_taxa
-  have htaxa := taxa_eq_univ hX q
+  have htaxa := q.taxa_eq_univ hX
   have hinjv : taxaInj Q univ v = ∅ := by
     refine eq_empty_of_forall_notMem fun A hA => ?_
     obtain ⟨x, hx, -⟩ := mem_image.1 hA
@@ -1889,7 +1890,7 @@ theorem lemma9_of_root_mem (hQ : IsLSAQuartet Q θ) (hC : InducesCycleType Q C v
       fun x hx u hvu hxu => by
         obtain ⟨-, rfl⟩ := mem_lineages_taxaInj.1 hxu
         exact hvu (hl x hx)
-  have hDq : lineages G ⊆ q.taxa := by rw [taxa_eq_univ hX q]; exact subset_univ _
+  have hDq : lineages G ⊆ q.taxa := by rw [q.taxa_eq_univ hX]; exact subset_univ _
   refine ⟨fun h1r => ?_, fun R₁ R₂ hR hroots => ?_⟩
   · -- one root: the cluster of the two lineages decides the quartet tree
     have hD := lineages_mem_of_card_roots_eq_one h1r
@@ -2107,7 +2108,7 @@ theorem lemma9_of_root_mem (hQ : IsLSAQuartet Q θ) (hC : InducesCycleType Q C v
     have hv₀ : ValidInj (atInj (Quot.mk (RootedContractRel Q (· = C)) Q.root) (G ∪ t₃)) :=
       validInj_atInj _ (hgood.union hg₃ hdisj₃)
     have hDq : ∀ D : Finset X, D ⊆ q.taxa := fun D => by
-      rw [taxa_eq_univ hX q]
+      rw [q.taxa_eq_univ hX]
       exact subset_univ _
     rw [heq]
     by_cases hC2 : ∃ D ∈ t₃, #D = 2
@@ -2179,9 +2180,9 @@ theorem lemma9_of_root_mem (hQ : IsLSAQuartet Q θ) (hC : InducesCycleType Q C v
         unfold hybInj
         rw [ite_eq_left h]
       · rw [ite_eq_left (mem_belowSet.2 h)]
-    rw [cherryMass_rootArc_eq_quartetProb_erase hX hN.acyclic (NMSC.target_ne_root hN) hfs hfu' h1f
+    rw [cherryMass_rootArc_eq_quartetProb_erase hX hN.acyclic hN.target_ne_root hfs hfu' h1f
         (hQ.metric.2 f) le_rfl hinjL hS₃ (by rw [hft, hLw, hwF]) hLr q, hat,
-      cherryMass_atRoot_eq_quartetProb_univ hX hN₀.acyclic (NMSC.target_ne_root hN₀) _ 0 hU q]
+      cherryMass_atRoot_eq_quartetProb_univ hX hN₀.acyclic hN₀.target_ne_root _ 0 hU q]
     exact quartetProb_cladeSpeciesTree_erase hX xr hS₃ _ _ hU 1 one_pos q
 
 /-- **Lemma 9** (`lem::formula2:2`): for a cycle inducing a `2₂`-cycle, with hybrid edges `h₁`, `h₂`
@@ -2313,7 +2314,7 @@ theorem cf_disjointNet_eq_cherryMass (hQ : IsLSAQuartet Q θ) (hC : InducesCycle
   have hnorm := disjointNet_isNormalized hQ.binary hQ.levelOne h2 hne hh₁ hh₂ hab hbelow
     hQ.metric.1.isNormalized
   have hsum := inheritance_add_eq_one hQ.metric.1 h2 hne hh₁ hh₂
-  rw [cf, nmscCF_eq_cherryMass_weak hD hnorm le_rfl, taxa_eq_univ hQ.card_taxa q,
+  rw [cf, nmscCF_eq_cherryMass_weak hD hnorm le_rfl, q.taxa_eq_univ hQ.card_taxa,
     cherryMass_eq_cherryOf, cherryMass_eq_cherryOf]
   congr 1
   funext F
@@ -2374,7 +2375,7 @@ theorem lemma11 (hQ : IsLSAQuartet Q θ) (hC : InducesCycleType Q C v 3 2) {h₁
     isNormalized_withPair hθ.isNormalized hne (hh₂.trans hh₁.symm) (fun f hf hf₁ hf₂ =>
       absurd (hpar f (hf.trans hh₁)) (by tauto)) γ'
   have hX := hQ.card_taxa
-  have htaxa := taxa_eq_univ hX q
+  have htaxa := q.taxa_eq_univ hX
   have hinjv : taxaInj Q univ v = ∅ := by
     refine eq_empty_of_forall_notMem fun A hA => ?_
     obtain ⟨x, hx, -⟩ := mem_image.1 hA
