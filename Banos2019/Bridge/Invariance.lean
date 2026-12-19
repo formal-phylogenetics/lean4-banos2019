@@ -53,8 +53,8 @@ theorem SDIso.cycleNodes_image (C : Set E) :
     cycleNodes G'.graph (ι.edge '' C) = ι.vert '' cycleNodes G.graph C := by
   ext u'
   obtain ⟨u, rfl⟩ := ι.vert.surjective u'
-  simp only [cycleNodes, Set.mem_ofPred_eq, Set.mem_image, ι.vert.apply_eq_iff_eq,
-    exists_eq_right]
+  simp only [cycleNodes, DirectedMultigraph.cycleNodes, Set.mem_ofPred_eq, Set.mem_image,
+    ι.vert.apply_eq_iff_eq, exists_eq_right]
   constructor
   · rintro ⟨_, ⟨f, hf, rfl⟩, h⟩
     exact ⟨f, hf, (ι.incident_iff f u).mp h⟩
@@ -74,8 +74,8 @@ theorem SDIso.exists_isCycle_ncard_iff (n : ℕ) :
 
 /-! ### Paths and treks -/
 
-theorem SDIso.sdStep {f : E} {u w : V} (h : SDStep G f u w) :
-    SDStep G' (ι.edge f) (ι.vert u) (ι.vert w) := by
+theorem SDIso.sdStep {f : E} {u w : V} (h : G.SDStep f u w) :
+    G'.SDStep (ι.edge f) (ι.vert u) (ι.vert w) := by
   rcases h with ⟨h₁, h₂⟩ | ⟨hd, h₁, h₂⟩
   · by_cases hd : G.IsDirected f
     · have := ι.directed f hd
@@ -134,7 +134,7 @@ def SDIso.restrict {K : Set E} {K' : Set E'} (hK : ∀ f, ι.edge f ∈ K' ↔ f
   edge := ι.edge.subtypeEquiv fun f => (hK f).symm
   isDirected_iff f := ι.isDirected_iff f.1
   joins f := by
-    unfold Joins
+    unfold Joins DirectedMultigraph.Joins
     simp only [Subtype.ext_iff, Equiv.subtypeEquiv_apply]
     exact ι.joins f.1
   directed f hf := by

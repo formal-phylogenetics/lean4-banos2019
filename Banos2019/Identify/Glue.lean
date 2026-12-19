@@ -147,12 +147,12 @@ theorem glue_congr {G₁ : SemidirectedNetwork V₁ E₁ X₁} {G₂ : Semidirec
     · exact Iff.rfl
   · rintro (e | e | u)
     · have := i₁.joins e.1
-      simp only [Joins, glue, Equiv.sumCongr_apply, Sum.map_inl, Equiv.subtypeEquiv_apply,
-        Sum.inl.injEq, Subtype.mk.injEq] at this ⊢
+      simp only [Joins, DirectedMultigraph.Joins, glue, Equiv.sumCongr_apply, Sum.map_inl,
+        Equiv.subtypeEquiv_apply, Sum.inl.injEq, Subtype.mk.injEq] at this ⊢
       exact this
     · have := i₂.joins e.1
-      simp only [Joins, glue, Equiv.sumCongr_apply, Sum.map_inl, Sum.map_inr,
-        Equiv.subtypeEquiv_apply, Sum.inr.injEq, Subtype.mk.injEq] at this ⊢
+      simp only [Joins, DirectedMultigraph.Joins, glue, Equiv.sumCongr_apply, Sum.map_inl,
+        Sum.map_inr, Equiv.subtypeEquiv_apply, Sum.inr.injEq, Subtype.mk.injEq] at this ⊢
       exact this
     · left
       simp only [glue, Equiv.sumCongr_apply, Sum.map_inl, Sum.map_inr, Equiv.subtypeEquiv_apply,

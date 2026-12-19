@@ -316,7 +316,7 @@ theorem exists_fig17 {Q : RootedNetwork V E X} {θ : MetricData E} (hQ : IsLSAQu
     · refine Or.inl ⟨β j, (hmem j).1 hj, ?_, ?_⟩
       · rw [(hends j hj).1]
         exact fun h => hj8 (hroot _ h)
-      · unfold Joins
+      · unfold Joins DirectedMultigraph.Joins
         rw [(hends j hj).1, (hends j hj).2]
         rcases hjn with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
         · exact Or.inl ⟨by rw [h₁], by rw [h₂]⟩
@@ -341,7 +341,7 @@ theorem exists_fig17 {Q : RootedNetwork V E X} {θ : MetricData E} (hQ : IsLSAQu
     have key : ∀ i i' : Fin 4, (i = i' ∧ finRotate 4 i = finRotate 4 i') ∨
         (i = finRotate 4 i' ∧ finRotate 4 i = i') → i = i' := by decide
     apply key
-    unfold Joins at j₁ j₂
+    unfold Joins DirectedMultigraph.Joins at j₁ j₂
     rcases j₁ with ⟨a₁, a₂⟩ | ⟨a₁, a₂⟩ <;> rcases j₂ with ⟨b₁, b₂⟩ | ⟨b₁, b₂⟩
     · exact Or.inl ⟨huinj (a₁.symm.trans b₁), huinj (a₂.symm.trans b₂)⟩
     · exact Or.inr ⟨huinj (a₁.symm.trans b₁), huinj (a₂.symm.trans b₂)⟩

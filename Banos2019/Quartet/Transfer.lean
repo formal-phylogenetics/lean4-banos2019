@@ -111,7 +111,7 @@ theorem bigCycleOn_iff_triple (p : QuartetTree X → ℝ) (h : Distinct4 a b c d
   have n1 := quartetTree_abcd_ne_acbd h
   have n2 := quartetTree_abcd_ne_adbc h
   have n3 := quartetTree_acbd_ne_adbc h
-  unfold BigCycleOn
+  unfold BigCycleOn RootedNetwork.IsNonCut
   rw [treesOn_eq_triple h]
   constructor
   · intro H
@@ -231,7 +231,7 @@ theorem treesOn_eq_image :
 theorem bigCycleOn_comp_map_iff (p : QuartetTree X → ℝ) :
     BigCycleOn (fun q => p (q.map Subtype.val_injective)) (univ : Finset (s : Set X)) ↔
       BigCycleOn p s := by
-  unfold BigCycleOn
+  unfold BigCycleOn RootedNetwork.IsNonCut
   rw [treesOn_eq_image s]
   simp only [forall_mem_image]
   refine forall₂_congr fun q _ => forall₂_congr fun r _ => ?_

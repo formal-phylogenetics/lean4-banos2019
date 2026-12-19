@@ -538,7 +538,7 @@ def SDIso.suppressExcept : SDIso (suppressExcept G P) (suppressExcept G' P') whe
     have h := suppressExcept_ends (c.2.map ι hP) ((chainRep G P c.2).map ι hP)
     rw [ChainRep.map_src, ChainRep.map_tgt, ← suppressExcept_source_val c.2,
       ← suppressExcept_target_val c.2] at h
-    unfold Joins
+    unfold Joins DirectedMultigraph.Joins
     simp only [Subtype.ext_iff, Equiv.subtypeEquiv_apply]
     exact h
   directed c hc := by
@@ -599,7 +599,7 @@ def suppressIso [Finite E] :
   joins c := by
     have h := Banos2019.suppressExcept_ends ((G.isChain_iff P c.1).mp c.2) (G.chainRep P c.2).toLib
     rw [← suppressExcept_source_val, ← suppressExcept_target_val] at h
-    unfold Joins
+    unfold Joins DirectedMultigraph.Joins
     simp only [Subtype.ext_iff, Equiv.subtypeEquivRight_apply_coe]
     exact h
   directed c hc := by

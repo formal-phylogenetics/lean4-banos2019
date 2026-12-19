@@ -11,8 +11,8 @@ for a hybrid edge (`IsDirected`) the order is the direction, for a tree edge it 
 semidirected network `N⁻` of a binary rooted network (Definition 5) and its metric (Definition 6)
 are the library's `RootedNetwork.semidirected` and `RootedNetwork.semidirectedMetric`.
 
-* `SDStep`, `IsSDPathOf`, `IsSDPath`: semidirected paths, which follow a hybrid edge only in its
-  direction and a tree edge either way, through distinct nodes.
+* `IsSDPathOf`, `IsSDPath`: semidirected paths, which follow a hybrid edge only in its direction and
+  a tree edge either way (the root library's `SemidirectedNetwork.SDStep`), through distinct nodes.
 * `DescendsFrom`: a taxon descends from a node (Section 2.3).
 * `IsTrek`, `IsSimpleTrek` (Definition 9).
 * `trekEdges`, `restrict`: the edges on simple treks between taxa of `Z`, and the network they form.
@@ -39,19 +39,14 @@ section Paths
 
 variable (G : SemidirectedNetwork V E X)
 
-/-- A step of a semidirected path along the edge `e` from `u` to `w`: in its direction for any edge,
-against it only for a tree edge. -/
-def SDStep (e : E) (u w : V) : Prop :=
-  (G.graph.source e = u ∧ G.graph.target e = w) ∨
-    (¬ G.IsDirected e ∧ G.graph.target e = u ∧ G.graph.source e = w)
-
-/-- `SDStep` is the root library's `SemidirectedNetwork.SDStep`. -/
-theorem sdStep_iff {e : E} {u w : V} : SDStep G e u w ↔ G.SDStep e u w :=
-  Iff.rfl
+/-- A step of a semidirected path along the edge `e` from `u` to `w`: the root library's
+`SemidirectedNetwork.SDStep`. -/
+@[deprecated (since := "2026-12-14")]
+alias SDStep := SemidirectedNetwork.SDStep
 
 /-- A *semidirected path* `v 0, e 0, v 1, …, e (k-1), v k` through distinct nodes. -/
 structure IsSDPathOf (k : ℕ) (v : Fin (k + 1) → V) (e : Fin k → E) : Prop where
-  step : ∀ i : Fin k, SDStep G (e i) (v i.castSucc) (v i.succ)
+  step : ∀ i : Fin k, G.SDStep (e i) (v i.castSucc) (v i.succ)
   injective : Function.Injective v
 
 /-- A semidirected path from `u` to `w` with edges `P` and nodes `S`. -/

@@ -757,7 +757,7 @@ theorem treesOn_map_subtype (s : Finset Y) :
 theorem bigCycleOn_comp_map_subtype_iff (p : QuartetTree X → ℝ) (s : Finset Y) :
     BigCycleOn (fun q => p (q.map Subtype.val_injective)) s ↔
       BigCycleOn p (s.map (Function.Embedding.subtype (· ∈ Y))) := by
-  unfold BigCycleOn
+  unfold BigCycleOn RootedNetwork.IsNonCut
   rw [treesOn_map_subtype s]
   simp only [forall_mem_image]
   refine forall₂_congr fun q _ => forall₂_congr fun r _ => ?_

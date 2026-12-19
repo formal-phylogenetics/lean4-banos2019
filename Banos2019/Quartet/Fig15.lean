@@ -228,7 +228,7 @@ theorem q15_cycleNodes : cycleNodes (q15 a b c).graph ↑q15Cycle =
   ext y
   have key : ∀ y : Fin 9, (∃ e ∈ q15Cycle, q15Src e = y ∨ q15Tgt e = y) ↔
       y ∈ ({5, 6, 8} : Finset (Fin 9)) := by decide
-  simp only [cycleNodes, Set.mem_ofPred_eq, mem_coe]
+  simp only [cycleNodes, DirectedMultigraph.cycleNodes, Set.mem_ofPred_eq, mem_coe]
   exact key y
 
 /-! ### The root is the LSA -/

@@ -99,15 +99,10 @@ def CyclePropertyOn (p : QuartetTree X → ℝ) (s : Finset X) : Prop := ¬ IsTr
 
 omit [Fintype V] [Fintype E] in
 /-- **Definition 17** (`bigcycle`): the set `s` of four taxa satisfies the *Big Cycle property*
-(`BC`): the three concordance factors on `s` are different. -/
-def BigCycleOn (p : QuartetTree X → ℝ) (s : Finset X) : Prop :=
-  ∀ q ∈ treesOn s, ∀ r ∈ treesOn s, q ≠ r → p q ≠ p r
-
-omit [Fintype V] [Fintype E] in
-/-- The Big Cycle property is the non-cut property of lean4-phylo-network, `RootedNetwork.IsNonCut`. -/
-theorem bigCycleOn_iff_isNonCut {p : QuartetTree X → ℝ} {s : Finset X} :
-    BigCycleOn p s ↔ RootedNetwork.IsNonCut p s :=
-  Iff.rfl
+(`BC`): the three concordance factors on `s` are different. It is the non-cut property of
+lean4-phylo-network, `RootedNetwork.IsNonCut`. -/
+abbrev BigCycleOn (p : QuartetTree X → ℝ) (s : Finset X) : Prop :=
+  RootedNetwork.IsNonCut p s
 
 omit [Fintype V] [Fintype E] in
 /-- **Definition 17**: `q^BC_s`, the quartet tree of the smallest concordance factor on `s`. -/

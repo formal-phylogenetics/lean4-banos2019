@@ -225,7 +225,7 @@ theorem exists_joins_sdNode (hQ : IsLSAQuartet Q θ)
   · obtain ⟨g, rfl⟩ := (mem_range_sdArc hM hB hX e).2
       ⟨hreach _, fun h => hsr (by rw [h, h0s])⟩
     refine ⟨g, (sdArc_mem_liftEdges_iff hM hB hX C g).1 he, ?_⟩
-    unfold Joins
+    unfold Joins DirectedMultigraph.Joins
     rw [sdNode_source, sdNode_target]
     rcases hj with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
     · exact Or.inl ⟨by rw [h₁], by rw [h₂]⟩
@@ -284,20 +284,27 @@ theorem isCycle_fig17Root (s : Fin 7) :
     IsCycle (⟨fig17RootSrc s, fig17RootTgt s⟩ : DirectedMultigraph (Fin 9) (Fin 9))
       ↑(fig17CycArcs s) := by
   fin_cases s
-  · exact ⟨4, ![4, 5, 6, 7], ![5, 6, 7, 4], ⟨by norm_num, by unfold Joins; decide, by decide,
-      by decide⟩, Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
-  · exact ⟨4, ![4, 5, 6, 7], ![5, 6, 7, 4], ⟨by norm_num, by unfold Joins; decide, by decide,
-      by decide⟩, Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
-  · exact ⟨4, ![4, 5, 6, 7], ![5, 6, 7, 4], ⟨by norm_num, by unfold Joins; decide, by decide,
-      by decide⟩, Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
-  · exact ⟨4, ![4, 5, 6, 7], ![5, 6, 7, 4], ⟨by norm_num, by unfold Joins; decide, by decide,
-      by decide⟩, Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
-  · exact ⟨5, ![4, 8, 5, 6, 7], ![5, 8, 6, 7, 4], ⟨by norm_num, by unfold Joins; decide, by decide,
-      by decide⟩, Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
-  · exact ⟨5, ![4, 8, 5, 6, 7], ![8, 5, 6, 7, 4], ⟨by norm_num, by unfold Joins; decide, by decide,
-      by decide⟩, Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
-  · exact ⟨5, ![4, 5, 8, 6, 7], ![5, 8, 6, 7, 4], ⟨by norm_num, by unfold Joins; decide, by decide,
-      by decide⟩, Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
+  · exact ⟨4, ![4, 5, 6, 7], ![5, 6, 7, 4], ⟨by norm_num,
+      by unfold Joins DirectedMultigraph.Joins; decide, by decide, by decide⟩,
+      Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
+  · exact ⟨4, ![4, 5, 6, 7], ![5, 6, 7, 4], ⟨by norm_num,
+      by unfold Joins DirectedMultigraph.Joins; decide, by decide, by decide⟩,
+      Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
+  · exact ⟨4, ![4, 5, 6, 7], ![5, 6, 7, 4], ⟨by norm_num,
+      by unfold Joins DirectedMultigraph.Joins; decide, by decide, by decide⟩,
+      Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
+  · exact ⟨4, ![4, 5, 6, 7], ![5, 6, 7, 4], ⟨by norm_num,
+      by unfold Joins DirectedMultigraph.Joins; decide, by decide, by decide⟩,
+      Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
+  · exact ⟨5, ![4, 8, 5, 6, 7], ![5, 8, 6, 7, 4], ⟨by norm_num,
+      by unfold Joins DirectedMultigraph.Joins; decide, by decide, by decide⟩,
+      Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
+  · exact ⟨5, ![4, 8, 5, 6, 7], ![8, 5, 6, 7, 4], ⟨by norm_num,
+      by unfold Joins DirectedMultigraph.Joins; decide, by decide, by decide⟩,
+      Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
+  · exact ⟨5, ![4, 5, 8, 6, 7], ![5, 8, 6, 7, 4], ⟨by norm_num,
+      by unfold Joins DirectedMultigraph.Joins; decide, by decide, by decide⟩,
+      Finset.range_eq_coe_of_image_univ_eq (by decide)⟩
 
 /-- Each taxon is joined to its node of the cycle off the cycle: by its arc, or through the root. -/
 theorem fig17_witness (s : Fin 7) (i : Fin 4) :

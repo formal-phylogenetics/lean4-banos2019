@@ -81,7 +81,7 @@ a walk avoiding `C`, every node of a semidirected path from `v` is joined to `v`
 `C`. At the first edge of `C` on the path, the path would be at a node of `C` reached from `v`
 avoiding `C`, so at `v`, and would leave `v` along `C`. -/
 theorem walks_compl_of_isSDPathOf {V' E' X' : Type*} {G : SemidirectedNetwork V' E' X'}
-    {C : Set E'} {v : V'} (hfirst : ∀ e ∈ C, ∀ w, ¬ SDStep G e v w)
+    {C : Set E'} {v : V'} (hfirst : ∀ e ∈ C, ∀ w, ¬ G.SDStep e v w)
     (hback : ∀ u ∈ cycleNodes G.graph C, G.graph.Walks Cᶜ v u → u = v)
     {k : ℕ} {p : Fin (k + 1) → V'} {q : Fin k → E'} (hP : IsSDPathOf G k p q) (h0 : p 0 = v)
     (i : Fin (k + 1)) : G.graph.Walks Cᶜ v (p i) := by
@@ -277,7 +277,7 @@ the hybrid node are its hybrid edges, which enter it. -/
 theorem IsHybridNodeOf.not_sdStep {C : Set (SemidirectedArc hN.1 hN.2 hX)}
     (hC : IsCycle (unrooted N hN hX).graph C) {v : SemidirectedVertex hN.1 hX}
     (hv : IsHybridNodeOf (unrooted N hN hX) C v) :
-    ∀ e ∈ C, ∀ w, ¬ SDStep (unrooted N hN hX) e v w := by
+    ∀ e ∈ C, ∀ w, ¬ (unrooted N hN hX).SDStep e v w := by
   intro e he w hstep
   rcases hstep with ⟨hs, -⟩ | ⟨hnd, ht, -⟩
   · -- `e` leaves `v`: with the two hybrid edges, `C` would have three edges at `v`

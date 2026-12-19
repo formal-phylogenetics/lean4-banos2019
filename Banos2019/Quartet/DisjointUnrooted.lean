@@ -144,7 +144,7 @@ theorem SDMetricIso.nonempty_cutSD_of_isDirected {G : SemidirectedNetwork V E X}
       simp [cutSD, hg₂, vert, edge, hh, hne₁]
     obtain ⟨ht, hgt⟩ := htgt g hg₁ hg₂
     obtain ⟨ht', hgt'⟩ := htgt' (edge g) (ι.edge.injective.ne hg₁) (ι.edge.injective.ne hg₂)
-    unfold Joins
+    unfold Joins DirectedMultigraph.Joins
     rw [hgt, hgt']
     rcases ι.joins g.1 with ⟨hs, htt⟩ | ⟨hs, htt⟩
     · exact Or.inl ⟨hs_eq g hs, congrArg Sum.inl (Subtype.ext htt)⟩

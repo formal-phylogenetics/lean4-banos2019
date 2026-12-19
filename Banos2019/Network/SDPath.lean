@@ -29,7 +29,7 @@ variable (G : SemidirectedNetwork V E X)
 inductive IsSDP : V → V → Set V → Set E → Prop
   | nil (u : V) : IsSDP u u {u} ∅
   | cons {e : E} {a b w : V} {S : Set V} {P : Set E} :
-      SDStep G e a b → a ∉ S → IsSDP b w S P → IsSDP a w (insert a S) (insert e P)
+      G.SDStep e a b → a ∉ S → IsSDP b w S P → IsSDP a w (insert a S) (insert e P)
 
 variable {G}
 
