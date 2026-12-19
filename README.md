@@ -113,14 +113,15 @@ Lean does and why.
 
 ## Dependencies
 
-Pinned by commit in [`lakefile.toml`](lakefile.toml) and [`lake-manifest.json`](lake-manifest.json):
+Pinned in [`lakefile.toml`](lakefile.toml) and [`lake-manifest.json`](lake-manifest.json), Mathlib by its
+release `v4.37.0-rc1` and the others by commit:
 
-| Library | Commit | What it provides |
-| --- | --- | --- |
-| [Mathlib](https://github.com/leanprover-community/mathlib4) | `v4.37.0-rc1` | everything general |
-| [lean4-phylogenetics](https://github.com/formal-phylogenetics/lean4-phylogenetics) (`Phylogenetics`) | `3fcabfd` | rooted and semidirected networks, species trees, the network multispecies coalescent and its exchangeability, Theorem 2 in general form, the Splits Equivalence Theorem, analytic null sets |
-| [lean4-phylo-network](https://github.com/formal-phylogenetics/lean4-phylo-network) (`PhyloNetwork`) | `4ed2bb0` | the library of the hub of network estimation |
-| [lean4-allman2011](https://github.com/formal-phylogenetics/lean4-allman2011) (`Allman2011`) | `d4ada2c` | Allman, Degnan, Rhodes 2011, from which [`Banos2019/External/AllmanDegnanRhodes2011/`](Banos2019/External/AllmanDegnanRhodes2011) proves the results the paper cites |
+| Library | What it provides |
+| --- | --- |
+| [Mathlib](https://github.com/leanprover-community/mathlib4) | everything general |
+| [lean4-phylogenetics](https://github.com/formal-phylogenetics/lean4-phylogenetics) (`Phylogenetics`) | rooted and semidirected networks, species trees, the network multispecies coalescent and its exchangeability, Theorem 2 in general form, the Splits Equivalence Theorem, analytic null sets |
+| [lean4-phylo-network](https://github.com/formal-phylogenetics/lean4-phylo-network) (`PhyloNetwork`) | the library of the hub of network estimation |
+| [lean4-allman2011](https://github.com/formal-phylogenetics/lean4-allman2011) (`Allman2011`) | Allman, Degnan, Rhodes 2011, from which [`Banos2019/External/AllmanDegnanRhodes2011/`](Banos2019/External/AllmanDegnanRhodes2011) proves the results the paper cites |
 
 ## Palomar
 
