@@ -176,9 +176,6 @@ def liftEdges (D : Set (SemidirectedArc hM hB hX)) : Set E :=
     (M.graph.source (sdArc hM hB hX g) = lsa hM Set.univ Set.univ_nonempty ∧
       f = sdRootArc hM hB hX)}
 
-theorem sdArc_ne_sdRootArc (g : SemidirectedArc hM hB hX) :
-    sdArc hM hB hX g ≠ sdRootArc hM hB hX := fun h => g.2 (Subtype.ext h)
-
 theorem sdVert_ne_lsa (u : SemidirectedVertex hM hX) :
     sdVert hM hX u ≠ lsa hM Set.univ Set.univ_nonempty :=
   ((mem_range_sdVert hM hX _).1 ⟨u, rfl⟩).2

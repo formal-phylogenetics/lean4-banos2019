@@ -42,6 +42,10 @@ variable {V E X : Type*}
 def Joins (G : DirectedMultigraph V E) (e : E) (u w : V) : Prop :=
   (G.source e = u ∧ G.target e = w) ∨ (G.source e = w ∧ G.target e = u)
 
+/-- `Joins` is the root library's `DirectedMultigraph.Joins`. -/
+theorem joins_iff {G : DirectedMultigraph V E} {e : E} {u w : V} : Joins G e u w ↔ G.Joins e u w :=
+  Iff.rfl
+
 /-- **Definition 11** (`cycle`): a *cycle* of size `k`: a non-empty path
 `v₀ e₀ v₁ ⋯ v_{k-1} e_{k-1} v₀` from a node to itself in the undirected graph, the edge `e i`
 joining `v i` and `v (i + 1)` (indices mod `k`), with distinct nodes and distinct edges. -/
@@ -61,6 +65,11 @@ def IsCycle (G : DirectedMultigraph V E) (C : Set E) : Prop :=
 /-- The nodes of a set of edges: their ends. -/
 def cycleNodes (G : DirectedMultigraph V E) (C : Set E) : Set V :=
   {u | ∃ e ∈ C, G.source e = u ∨ G.target e = u}
+
+/-- `cycleNodes` is the root library's `DirectedMultigraph.cycleNodes`. -/
+theorem cycleNodes_eq_cycleNodes (G : DirectedMultigraph V E) (C : Set E) :
+    cycleNodes G C = G.cycleNodes C :=
+  rfl
 
 /-- **Definition 12** (`level1`): a network is *level-1* if no two cycles share an edge. -/
 def IsLevelOne (G : DirectedMultigraph V E) : Prop :=

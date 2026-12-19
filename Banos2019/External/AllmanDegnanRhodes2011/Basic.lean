@@ -30,9 +30,15 @@ namespace External.AllmanDegnanRhodes2011
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
-/-- The probability that the unrooted gene tree displays the quartet tree `q`. -/
-def quartetProb (σ : SpeciesTree X) (q : QuartetTree X) : ℝ :=
-  ∑ T, if Displays T q then σ.unrootedDist id T else 0
+/-- The probability that the unrooted gene tree displays the quartet tree `q`: the root library's
+`displayCF` of the law of the unrooted gene tree. -/
+abbrev quartetProb (σ : SpeciesTree X) (q : QuartetTree X) : ℝ :=
+  displayCF (σ.unrootedDist id) id q
+
+/-- The probability that the unrooted gene tree displays `q`, as a sum over the unrooted gene trees. -/
+theorem quartetProb_eq_sum (σ : SpeciesTree X) (q : QuartetTree X) :
+    quartetProb σ q = ∑ T, if Displays T q then σ.unrootedDist id T else 0 :=
+  rfl
 
 /-- On four taxa, when only the quartet trees `treeOfClusters {C}` (`#C = 2`) have positive
 probability, the probability that the unrooted gene tree displays the quartet tree `r` is the
@@ -42,7 +48,7 @@ theorem quartetProb_eq_of_support (hX : Fintype.card X = 4) (σ : SpeciesTree X)
     (hσ : ∀ T, (∀ C : Finset X, #C = 2 → T ≠ treeOfClusters {C}) → σ.unrootedDist id T = 0)
     (r : QuartetTree X) {B : Finset X} (hB : B ∈ r.val) :
     quartetProb σ r = σ.unrootedDist id (treeOfClusters {B}) := by
-  unfold quartetProb
+  rw [quartetProb_eq_sum]
   rw [Finset.sum_eq_single (treeOfClusters {B})]
   · rw [ite_eq_left ((displays_treeOfClusters_iff hX r hB (r.card_of_mem hB)).2 rfl)]
   · intro T _ hT

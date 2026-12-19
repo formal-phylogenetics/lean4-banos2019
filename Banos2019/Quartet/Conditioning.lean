@@ -6,6 +6,7 @@ public import Phylogenetics.NMSC.InducedAbove
 public import Phylogenetics.NMSC.Symmetry
 public import Phylogenetics.NMSC.Witness
 public import PhyloNetwork.NMSCChain.AtRoot
+public import Phylogenetics.NMSC.DisplayedTreeModel
 
 /-!
 # Conditioning on the lineages at a vertex (Baños 2019, Section 5)
@@ -1050,11 +1051,6 @@ section Deletion
 
 variable {N : RootedNetwork V E X} {h : E}
 
-omit [Fintype V] [Fintype E] [Fintype X] in
-/-- `Finset.mem_univ`, for an instance given by unification. -/
-theorem mem_univ_of' {α : Type*} (i : Fintype α) (x : α) : x ∈ @Finset.univ α i :=
-  @Finset.mem_univ α i x
-
 /-- The forests of the network without `h`, extended by the empty forest at `h`. -/
 def deleteExt (h : E) (b : {e // e ≠ h} → Finset (Finset X)) : E → Finset (Finset X) :=
   fun e => if he : e = h then ∅ else b ⟨e, he⟩
@@ -1216,13 +1212,13 @@ theorem geneTreeDist_deleteArc (hN : N.IsPhylogenetic) {θ : MetricData E} (h0 :
   · refine sum_eq_zero fun top _ => ?_
     by_contra hne
     have hw := left_ne_zero_of_mul hne
-    exact hbot ⟨_, mem_coe.2 (mem_univ_of' _ _),
+    exact hbot ⟨_, mem_coe.2 (RootedNetwork.mem_univ_of _ _),
       (eq_deleteExt (eq_empty_of_historyWeight_ne_zero_of_inheritance_eq_zero hN h0 hw).1).symm⟩
   · refine Finset.sum_of_injOn (deleteExt h) deleteExt_injective.injOn
       (fun _ _ => mem_coe.2 (mem_univ _)) (fun top _ htop => ?_) fun t _ => ?_
     · by_contra hne
       have hw := left_ne_zero_of_mul hne
-      exact htop ⟨_, mem_coe.2 (mem_univ_of' _ _),
+      exact htop ⟨_, mem_coe.2 (RootedNetwork.mem_univ_of _ _),
         (eq_deleteExt (eq_empty_of_historyWeight_ne_zero_of_inheritance_eq_zero hN h0 hw).2).symm⟩
     · rw [← hhw b t, arrivingForest_deleteExt]
       rfl

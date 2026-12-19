@@ -13,8 +13,8 @@ source is its source in `M`, or the child of `rootTreeArc` for the other arc out
 hybrid when it is a hybrid arc of `M`.
 
 * `sdVert`, `sdArc`: the node and the arc of `M` of a node and an edge of `semidirected M`, with
-  their images (`mem_range_sdVert`, `mem_range_sdArc`) and the ends, hybrid edges and taxa
-  (`sdVert_source`, `sdVert_target`, `semidirected_isDirected_iff`, `sdVert_leaf`).
+  their images (`mem_range_sdVert`, `mem_range_sdArc`, `sdArc_ne_sdRootArc`) and the ends, hybrid
+  edges and taxa (`sdVert_source`, `sdVert_target`, `semidirected_isDirected_iff`, `sdVert_leaf`).
 -/
 
 @[expose] public noncomputable section
@@ -74,6 +74,10 @@ theorem mem_range_sdArc (e : E) :
     exact ⟨g.1.2.1, fun h => g.2 (Subtype.ext h)⟩
   · rintro ⟨h₁, h₂⟩
     refine ⟨⟨⟨e, h₁, mem_ancestralVertices_univ hM _⟩, fun h => h₂ (congrArg Subtype.val h)⟩, rfl⟩
+
+/-- No edge of `semidirected M` is the arc out of the LSA that is merged into the other. -/
+theorem sdArc_ne_sdRootArc (g : SemidirectedArc hM hB hX) :
+    sdArc hM hB hX g ≠ sdRootArc hM hB hX := fun h => g.2 (Subtype.ext h)
 
 open Classical in
 theorem sdVert_source (g : SemidirectedArc hM hB hX) :

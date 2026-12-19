@@ -2,6 +2,7 @@ module
 
 public import Banos2019.Structure
 public import Phylogenetics.NMSC.Defs
+public import PhyloNetwork.Testing.Defs
 
 /-!
 # Quartet concordance factors (Baños 2019, Sections 4, 6 and 7)
@@ -101,6 +102,12 @@ omit [Fintype V] [Fintype E] in
 (`BC`): the three concordance factors on `s` are different. -/
 def BigCycleOn (p : QuartetTree X → ℝ) (s : Finset X) : Prop :=
   ∀ q ∈ treesOn s, ∀ r ∈ treesOn s, q ≠ r → p q ≠ p r
+
+omit [Fintype V] [Fintype E] in
+/-- The Big Cycle property is the non-cut property of lean4-phylo-network, `RootedNetwork.IsNonCut`. -/
+theorem bigCycleOn_iff_isNonCut {p : QuartetTree X → ℝ} {s : Finset X} :
+    BigCycleOn p s ↔ RootedNetwork.IsNonCut p s :=
+  Iff.rfl
 
 omit [Fintype V] [Fintype E] in
 /-- **Definition 17**: `q^BC_s`, the quartet tree of the smallest concordance factor on `s`. -/

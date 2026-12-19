@@ -65,98 +65,41 @@ theorem quartetTree_eq_of_taxa_eq_of_mem {q r : QuartetTree X}
     (hq : B ∈ q.val) (hr : B ∈ r.val) : q = r :=
   QuartetTree.eq_of_taxa_eq_of_mem hqr hq hr
 
+/-- `quartetTree` is the root library's `Phylogenetics.quartetTree` on the same taxa. -/
+theorem quartetTree_eq_quartetTree (h : Distinct4 a b c d) :
+    quartetTree a b c d h = Phylogenetics.quartetTree a b c d h.card_insert_eq :=
+  rfl
+
 theorem quartetTree_abcd_ne_acbd (h : Distinct4 a b c d) :
-    quartetTree a b c d h ≠ quartetTree a c b d (distinct4_acbd h) := by
-  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := id h
-  intro e
-  have h1 : ({a, b} : Finset X) ∈ (quartetTree a c b d (distinct4_acbd h)).val :=
-    e ▸ (by simp)
-  simp only [quartetTree_val_eq_pair, mem_insert, mem_singleton] at h1
-  rcases h1 with h1 | h1
-  · have : b ∈ ({a, c} : Finset X) := h1 ▸ (by simp)
-    simp [Ne.symm hab, hbc] at this
-  · have : a ∈ ({b, d} : Finset X) := h1 ▸ (by simp)
-    simp [hab, had] at this
+    quartetTree a b c d h ≠ quartetTree a c b d (distinct4_acbd h) :=
+  (quartetTree_three_ne h.card_insert_eq (distinct4_acbd h).card_insert_eq
+    (distinct4_adbc h).card_insert_eq).1
 
 theorem quartetTree_abcd_ne_adbc (h : Distinct4 a b c d) :
-    quartetTree a b c d h ≠ quartetTree a d b c (distinct4_adbc h) := by
-  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := id h
-  intro e
-  have h1 : ({a, b} : Finset X) ∈ (quartetTree a d b c (distinct4_adbc h)).val :=
-    e ▸ (by simp)
-  simp only [quartetTree_val_eq_pair, mem_insert, mem_singleton] at h1
-  rcases h1 with h1 | h1
-  · have : b ∈ ({a, d} : Finset X) := h1 ▸ (by simp)
-    simp [Ne.symm hab, hbd] at this
-  · have : a ∈ ({b, c} : Finset X) := h1 ▸ (by simp)
-    simp [hab, hac] at this
+    quartetTree a b c d h ≠ quartetTree a d b c (distinct4_adbc h) :=
+  (quartetTree_three_ne h.card_insert_eq (distinct4_acbd h).card_insert_eq
+    (distinct4_adbc h).card_insert_eq).2.1
 
 theorem quartetTree_acbd_ne_adbc (h : Distinct4 a b c d) :
-    quartetTree a c b d (distinct4_acbd h) ≠ quartetTree a d b c (distinct4_adbc h) := by
-  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := id h
-  intro e
-  have h1 : ({a, c} : Finset X) ∈ (quartetTree a d b c (distinct4_adbc h)).val :=
-    e ▸ (by simp)
-  simp only [quartetTree_val_eq_pair, mem_insert, mem_singleton] at h1
-  rcases h1 with h1 | h1
-  · have : c ∈ ({a, d} : Finset X) := h1 ▸ (by simp)
-    simp [Ne.symm hac, hcd] at this
-  · have : a ∈ ({b, c} : Finset X) := h1 ▸ (by simp)
-    simp [hab, hac] at this
+    quartetTree a c b d (distinct4_acbd h) ≠ quartetTree a d b c (distinct4_adbc h) :=
+  (quartetTree_three_ne h.card_insert_eq (distinct4_acbd h).card_insert_eq
+    (distinct4_adbc h).card_insert_eq).2.2
 
 variable [Fintype X]
 
 /-- Four taxa make up a set of four taxa. -/
 theorem exists_distinct4_univ (hX : Fintype.card X = 4) :
     ∃ a b c d : X, ∃ _ : Distinct4 a b c d, ({a, b, c, d} : Finset X) = univ := by
-  let e := (Fintype.equivFinOfCardEq hX).symm
-  refine ⟨e 0, e 1, e 2, e 3, ⟨e.injective.ne (by decide), e.injective.ne (by decide),
-    e.injective.ne (by decide), e.injective.ne (by decide), e.injective.ne (by decide),
-    e.injective.ne (by decide)⟩, eq_univ_iff_forall.2 fun x => ?_⟩
-  obtain ⟨i, rfl⟩ := e.surjective x
-  simp only [mem_insert, mem_singleton, e.injective.eq_iff]
-  fin_cases i <;> simp
+  obtain ⟨a, b, c, d, h⟩ := Fintype.exists_card_eq_four hX
+  exact ⟨a, b, c, d, distinct4_of_card_insert_eq h, eq_univ_of_card _ (h.trans hX.symm)⟩
 
 /-- **The three quartet trees on four distinct taxa**: `ab|cd`, `ac|bd`, `ad|bc`. -/
 theorem treesOn_eq_triple (h : Distinct4 a b c d) :
     treesOn ({a, b, c, d} : Finset X) =
       {quartetTree a b c d h, quartetTree a c b d (distinct4_acbd h),
-        quartetTree a d b c (distinct4_adbc h)} := by
-  obtain ⟨hab, hac, had, hbc, hbd, hcd⟩ := id h
-  have h4 := Distinct4.card_insert_eq h
-  ext r
-  simp only [mem_treesOn, mem_insert, mem_singleton]
-  constructor
-  · intro hr
-    have har : a ∈ r.taxa := hr ▸ (by simp)
-    obtain ⟨B, hB, haB⟩ : ∃ B ∈ r.val, a ∈ B := by
-      simpa [QuartetTree.taxa, mem_sup] using har
-    have hBq : B ⊆ {a, b, c, d} := hr ▸ r.subset_taxa hB
-    have hBc := r.card_of_mem hB
-    obtain ⟨x, hx⟩ : ∃ x, B.erase a = {x} :=
-      card_eq_one.1 (by rw [card_erase_of_mem haB]; omega)
-    have hBe : B = {a, x} := by rw [← hx, insert_erase haB]
-    have hxa : x ≠ a := by
-      intro hxa
-      have : x ∈ B.erase a := by simp [hx]
-      exact (mem_erase.1 this).1 hxa
-    have hxq : x ∈ ({a, b, c, d} : Finset X) := hBq (by rw [hBe]; simp)
-    simp only [mem_insert, mem_singleton] at hxq
-    rcases hxq with rfl | rfl | rfl | rfl
-    · exact absurd rfl hxa
-    · left
-      exact quartetTree_eq_of_taxa_eq_of_mem (B := {a, x}) (by rw [hr, quartetTree_taxa_eq_insert])
-        (hBe ▸ hB) (by simp)
-    · right; left
-      exact quartetTree_eq_of_taxa_eq_of_mem (B := {a, x}) (by
-        rw [hr, quartetTree_taxa_eq_insert]; ext y; simp; tauto) (hBe ▸ hB) (by simp)
-    · right; right
-      exact quartetTree_eq_of_taxa_eq_of_mem (B := {a, x}) (by
-        rw [hr, quartetTree_taxa_eq_insert]; ext y; simp; tauto) (hBe ▸ hB) (by simp)
-  · rintro (rfl | rfl | rfl)
-    · exact quartetTree_taxa_eq_insert _
-    · rw [quartetTree_taxa_eq_insert]; ext y; simp; tauto
-    · rw [quartetTree_taxa_eq_insert]; ext y; simp; tauto
+        quartetTree a d b c (distinct4_adbc h)} :=
+  treesOn_eq_three h.card_insert_eq (distinct4_acbd h).card_insert_eq
+    (distinct4_adbc h).card_insert_eq
 
 /-- The Big Cycle property on four distinct taxa: the three concordance factors differ. -/
 theorem bigCycleOn_iff_triple (p : QuartetTree X → ℝ) (h : Distinct4 a b c d) :

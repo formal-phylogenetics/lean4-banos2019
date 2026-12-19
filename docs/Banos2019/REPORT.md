@@ -92,12 +92,12 @@ Status of the formalization:
 
 | Result | Where the paper uses it | Source | Theorem | Argument |
 | --- | --- | --- | --- | --- |
-| Equation (1): on four taxa, a species tree whose unrooted tree has the split `ab\|cd` with internal edge `t` has the concordance factors `(1 - ⅔e^{-t}, ⅓e^{-t}, ⅓e^{-t})`, for any rooting | Section 4; the computation after Corollary 3; Examples 2–5; Propositions 6 and 10 | Allman, Degnan, Rhodes 2011, Sections 4.1 and 5 | [`External.AllmanDegnanRhodes2011.equation1`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L60) | The source's, in lean4-allman2011: the formulas for the binary rootings, and the nonbinary ones as limits |
-| Proposition 3: for four taxa, the distribution of unrooted gene trees identifies `T⁻` and not `T⁺` | Cited in Lemma 9 and Proposition 5 (E6) | Allman, Degnan, Rhodes 2011, Proposition 3 | [`External.AllmanDegnanRhodes2011.proposition3`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L87) | The source's ([`Allman2011.proposition3`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/FourTaxa/Proposition3.lean#L171)) |
-| Proposition 4: Proposition 3 for species trees that need not be binary | Cited in Lemmas 7 and 9 (E6) | Allman, Degnan, Rhodes 2011, Proposition 11 for Proposition 3 | [`External.AllmanDegnanRhodes2011.proposition4`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L98) | The source's ([`Allman2011.proposition11_proposition3`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Nonbinary/Proposition11.lean#L66)) |
-| The root placement does not matter: on four taxa, species trees with the same unrooted metric tree have the same distribution of unrooted gene trees | Section 4 ("it is known … [1]"); the steps of Lemmas 7, 9 and Proposition 5 that cite Propositions 3 and 4 (E6) | Allman, Degnan, Rhodes 2011, Theorem 9 for four taxa, and Section 5 | [`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L110) | The source's ([`Allman2011.unrootedDist_eq_iff_four`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/23a7a2c97e4ed486efd8b64a05c6a9097352b8ef/Allman2011/Nonbinary/FourTaxa.lean#L277)) |
+| Equation (1): on four taxa, a species tree whose unrooted tree has the split `ab\|cd` with internal edge `t` has the concordance factors `(1 - ⅔e^{-t}, ⅓e^{-t}, ⅓e^{-t})`, for any rooting | Section 4; the computation after Corollary 3; Examples 2–5; Propositions 6 and 10 | Allman, Degnan, Rhodes 2011, Sections 4.1 and 5 | [`External.AllmanDegnanRhodes2011.equation1`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L66) | The source's, in lean4-allman2011: the formulas for the binary rootings, and the nonbinary ones as limits |
+| Proposition 3: for four taxa, the distribution of unrooted gene trees identifies `T⁻` and not `T⁺` | Cited in Lemma 9 and Proposition 5 (E6) | Allman, Degnan, Rhodes 2011, Proposition 3 | [`External.AllmanDegnanRhodes2011.proposition3`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L93) | The source's ([`Allman2011.proposition3`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/8341cf2f2d091844533c8b948ea62e132c064640/Allman2011/FourTaxa/Proposition3.lean#L171)) |
+| Proposition 4: Proposition 3 for species trees that need not be binary | Cited in Lemmas 7 and 9 (E6) | Allman, Degnan, Rhodes 2011, Proposition 11 for Proposition 3 | [`External.AllmanDegnanRhodes2011.proposition4`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L104) | The source's ([`Allman2011.proposition11_proposition3`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/8341cf2f2d091844533c8b948ea62e132c064640/Allman2011/Nonbinary/Proposition11.lean#L66)) |
+| The root placement does not matter: on four taxa, species trees with the same unrooted metric tree have the same distribution of unrooted gene trees | Section 4 ("it is known … [1]"); the steps of Lemmas 7, 9 and Proposition 5 that cite Propositions 3 and 4 (E6) | Allman, Degnan, Rhodes 2011, Theorem 9 for four taxa, and Section 5 | [`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L116) | The source's ([`Allman2011.unrootedDist_eq_iff_four`](https://github.com/formal-phylogenetics/lean4-allman2011/blob/8341cf2f2d091844533c8b948ea62e132c064640/Allman2011/Nonbinary/FourTaxa.lean#L277)) |
 | Two phylogenetic `X`-trees that display the same quartet trees are isomorphic | Theorem 4, base case ("a standard result [22]") | Semple, Steel 2003 | [`External.SempleSteel2003.exists_iso_of_quartets_eq`](../../Banos2019/External/SempleSteel2003/Quartets.lean#L184) | The quartet trees give the splits ([`Phylogenetics.subset_of_forall_displays`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Splits.lean#L1074)), and the splits the tree (the Splits Equivalence Theorem, [`Phylogenetics.SplitsEquivalence.xTree_unique`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/SplitsEquivalence.lean#L604)) |
-| Lemma 3: a cycle of a level-1 network has exactly one hybrid node, with both its hybrid edges; a node is on at most one cycle | Throughout, wherever the paper speaks of the hybrid node of a cycle, the cycle `C_v` or the `v`-blocks | Rosselló, Valiente 2009 | [`Banos2019.lemma3`](../../Banos2019/Network/Cycle.lean#L440), [`Banos2019.lemma3_unrooted`](../../Banos2019/Network/Induced.lean#L289) | The formalization's own: the top node of the cycle, and a count of its edges by the node they enter |
+| Lemma 3: a cycle of a level-1 network has exactly one hybrid node, with both its hybrid edges; a node is on at most one cycle | Throughout, wherever the paper speaks of the hybrid node of a cycle, the cycle `C_v` or the `v`-blocks | Rosselló, Valiente 2009 | [`Banos2019.lemma3`](../../Banos2019/Network/Cycle.lean#L449), [`Banos2019.lemma3_unrooted`](../../Banos2019/Network/Induced.lean#L289) | The formalization's own: the top node of the cycle, and a count of its edges by the node they enter |
 
 The statements of [`Banos2019/External/`](../../Banos2019/External) are in their sources' terms, on species trees ([`Phylogenetics.SpeciesTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Hierarchy/SpeciesTree.lean#L57)).
 The paper applies them to rooted networks without hybrid edges, which may have nodes of indegree and outdegree one;
@@ -166,7 +166,7 @@ The proof finds three paths `P₁, P₂, P₃` from the root to `m = LSA(X)`, th
 "This contradicts the level-1 condition" without saying how (TeX l. 365–369). The step holds: the paths through `e₁`
 and `y`, and through `e₂` and `y`, give two cycles through the edge `(r, x)`; by the level-1 condition they are one
 cycle, whose other edge at `x` is `e₁` or `e₂` and lies on only one of them, since the path through `y` cannot enter the
-tree node `x` ([`Banos2019.proposition2`](../../Banos2019/Structure.lean#L46), with [`Banos2019.exists_isCycle_of_walks`](../../Banos2019/Network/Cycle.lean#L127)).
+tree node `x` ([`Banos2019.proposition2`](../../Banos2019/Structure.lean#L46), with [`Banos2019.exists_isCycle_of_walks`](../../Banos2019/Network/Cycle.lean#L136)).
 
 ### E4. Lemma 4: no printed proof
 
@@ -202,7 +202,7 @@ same distribution. The paper states the needed fact in Section 4 ("it is known t
 not depend on the root placement [1]"), and Allman, Degnan and Rhodes 2011 prove it (Theorem 9 for four taxa, and
 Section 5 for nonbinary trees; arXiv v1 cites "Proposition 3 in [Allman2011]" and "Proposition 11 in [Allman2011]").
 The steps hold. The formalization states the fact as
-[`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L110) (label `pub:rootplace`) and uses it in the
+[`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L116) (label `pub:rootplace`) and uses it in the
 three proofs (Section 7).
 
 ### E7. Proposition 5: the terms of Lemma 11
@@ -475,7 +475,7 @@ Section 3, not here.
 
 | Result | The paper's argument | The formalization's | Why | E-item |
 | --- | --- | --- | --- | --- |
-| Lemmas 7 and 9, the root on the cycle; Proposition 5, the base case | Cites Propositions 3 and 4 for the equality of the concordance factors of species trees with the same unrooted metric tree | The same argument, with the root-placement invariance of Allman, Degnan, Rhodes 2011 ([`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L110)) in place of the cited statements | Gap: the cited statements do not give the step | E6 |
+| Lemmas 7 and 9, the root on the cycle; Proposition 5, the base case | Cites Propositions 3 and 4 for the equality of the concordance factors of species trees with the same unrooted metric tree | The same argument, with the root-placement invariance of Allman, Degnan, Rhodes 2011 ([`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L116)) in place of the cited statements | Gap: the cited statements do not give the step | E6 |
 | Lemma 8, `K = 3` | Conditions on `𝔇`, whether the lineage of `d` is in the first coalescent event, and uses exchangeability for `𝔇 = 0` and `𝔇 = 1` | Exchangeability of the three lineages at `v`, once ([`Phylogenetics.NMSC.cherryMass_eq_third`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/NMSC/Symmetry.lean#L262)) | Representation: the model gives the distribution of gene tree topologies, not the order of coalescent events, and `𝔇` is not defined in it | – |
 | Lemma 13 | Cites Lemma 12, a generic statement, at given parameters | The direction of Lemma 12's proof that holds for all parameters: Proposition 9 and the correspondence of cycles | Gap | E12 |
 | Lemma 14 | Cases `\|X\| < 3`, `\|X\| = 4` by Proposition 9, and `\|X\| ≥ 5` | The argument for `\|X\| ≥ 5`, for every `X` | Gap: `\|X\| = 3` is not covered, and Proposition 9 gives one inclusion | E13 |
@@ -502,8 +502,8 @@ Not counted as departures:
 Every result below depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound). The last column lists the results
 from prior work that its proof uses:
 
-- equation (1): [`External.AllmanDegnanRhodes2011.equation1`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L60);
-- root placement: [`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L110);
+- equation (1): [`External.AllmanDegnanRhodes2011.equation1`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L66);
+- root placement: [`External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L116);
 - Semple–Steel: [`External.SempleSteel2003.exists_iso_of_quartets_eq`](../../Banos2019/External/SempleSteel2003/Quartets.lean#L184).
 
 | Result | Lean | Results from prior work used |
@@ -514,7 +514,7 @@ from prior work that its proof uses:
 | Lemma 1 | [`Banos2019.lemma1`](../../Banos2019/Network/Rooted.lean#L300) | – |
 | Lemma 2 | [`Banos2019.lemma2`](../../Banos2019/Network/Rooted.lean#L429) | – |
 | Proposition 1 | [`Banos2019.proposition1`](../../Banos2019/Network/Induced.lean#L665), [`Banos2019.proposition1_metric`](../../Banos2019/Network/Induced.lean#L678) | – |
-| Lemma 3 | [`Banos2019.lemma3`](../../Banos2019/Network/Cycle.lean#L440), [`Banos2019.lemma3_unrooted`](../../Banos2019/Network/Induced.lean#L289) | – |
+| Lemma 3 | [`Banos2019.lemma3`](../../Banos2019/Network/Cycle.lean#L449), [`Banos2019.lemma3_unrooted`](../../Banos2019/Network/Induced.lean#L289) | – |
 | Proposition 2 | [`Banos2019.proposition2`](../../Banos2019/Structure.lean#L46) | – |
 | Lemma 4 | [`Banos2019.lemma4`](../../Banos2019/Structure.lean#L431) | – |
 | Corollary 1 | [`Banos2019.corollary1`](../../Banos2019/Structure.lean#L491) | – |
@@ -552,7 +552,7 @@ from prior work that its proof uses:
 | Proposition 13 as printed is false | [`Banos2019.proposition13_asPrinted_false`](../../Banos2019/Identifiability.lean#L475) | equation (1), root placement |
 | Lemma 17 | [`Banos2019.lemma17`](../../Banos2019/Network/Induced.lean#L544) | – |
 
-The cited results, [`External.AllmanDegnanRhodes2011.proposition3`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L87) and [`External.AllmanDegnanRhodes2011.proposition4`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L98)
+The cited results, [`External.AllmanDegnanRhodes2011.proposition3`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L93) and [`External.AllmanDegnanRhodes2011.proposition4`](../../Banos2019/External/AllmanDegnanRhodes2011/Basic.lean#L104)
 among them, use none; the theorems of the Challenge, as the Solution proves them, depend on the same three axioms.
 
 The route check (`python3 scripts/route_check.py check docs/Banos2019/paper_routes.tsv --accept

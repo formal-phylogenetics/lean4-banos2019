@@ -45,6 +45,10 @@ def SDStep (e : E) (u w : V) : Prop :=
   (G.graph.source e = u ∧ G.graph.target e = w) ∨
     (¬ G.IsDirected e ∧ G.graph.target e = u ∧ G.graph.source e = w)
 
+/-- `SDStep` is the root library's `SemidirectedNetwork.SDStep`. -/
+theorem sdStep_iff {e : E} {u w : V} : SDStep G e u w ↔ G.SDStep e u w :=
+  Iff.rfl
+
 /-- A *semidirected path* `v 0, e 0, v 1, …, e (k-1), v k` through distinct nodes. -/
 structure IsSDPathOf (k : ℕ) (v : Fin (k + 1) → V) (e : Fin k → E) : Prop where
   step : ∀ i : Fin k, SDStep G (e i) (v i.castSucc) (v i.succ)

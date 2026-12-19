@@ -317,7 +317,8 @@ that display it. -/
 theorem quartetProb_eq_sum_rootedDist (σ : SpeciesTree X) (q : QuartetTree X) :
     External.AllmanDegnanRhodes2011.quartetProb σ q =
       ∑ G, if Displays (unroot G) q then σ.rootedDist id G else 0 := by
-  unfold External.AllmanDegnanRhodes2011.quartetProb SpeciesTree.unrootedDist
+  rw [External.AllmanDegnanRhodes2011.quartetProb_eq_sum]
+  unfold SpeciesTree.unrootedDist
   have h : ∀ T : Finset (Finset X),
       (if Displays T q then ∑ G, (if unroot G = T then σ.rootedDist id G else 0) else 0) =
         ∑ G, if unroot G = T then (if Displays (unroot G) q then σ.rootedDist id G else 0)
@@ -347,7 +348,7 @@ theorem quartetProb_cladeSpeciesTree_erase (hX : Fintype.card X = 4) (d : X)
     (hℓ' : 0 < ℓ') (q : QuartetTree X) :
     External.AllmanDegnanRhodes2011.quartetProb (cladeSpeciesTree (univ.erase d) hS ℓ hℓ) q =
       External.AllmanDegnanRhodes2011.quartetProb (cladeSpeciesTree univ hU ℓ' hℓ') q := by
-  unfold External.AllmanDegnanRhodes2011.quartetProb
+  simp only [External.AllmanDegnanRhodes2011.quartetProb_eq_sum]
   rw [External.AllmanDegnanRhodes2011.unrootedDist_eq_of_sameUnrootedMetricTree hX
     (sameUnrootedMetricTree_cladeSpeciesTree hX d hS ℓ hℓ hU ℓ' hℓ')]
 

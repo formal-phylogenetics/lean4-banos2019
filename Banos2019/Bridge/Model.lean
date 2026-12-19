@@ -2,6 +2,7 @@ module
 
 public import Banos2019.Defs
 public import Banos2019.Coalescent
+public import Phylogenetics.Tree.Splits
 public import Phylogenetics.NMSC.Inheritance
 
 /-!
@@ -242,10 +243,6 @@ variable [Fintype X]
 theorem mem_treesOn_iff {q : Finset X} {s : QuartetTree X} : s ∈ treesOn q ↔ s.taxa = q := by
   simp [treesOn]
 
-theorem mem_treesOn_iff' {q : Finset X} {s : Phylogenetics.QuartetTree X} :
-    s ∈ Phylogenetics.treesOn q ↔ s.taxa = q := by
-  simp [Phylogenetics.treesOn]
-
 /-- **Definition 17** is the library's Big Cycle property. -/
 theorem bigCycleOn_iff (p : Phylogenetics.QuartetTree X → ℝ) (q : Finset X) :
     BigCycleOn (p ∘ quartetTreeEquiv) q ↔ Banos2019.BigCycleOn p q := by
@@ -253,15 +250,15 @@ theorem bigCycleOn_iff (p : Phylogenetics.QuartetTree X → ℝ) (q : Finset X) 
   · intro h a ha b hb hab
     have ha' : quartetTreeEquiv.symm a ∈ treesOn q := mem_treesOn_iff.mpr (by
       rw [← taxa_quartetTreeEquiv, Equiv.apply_symm_apply]
-      exact (mem_treesOn_iff'.mp ha))
+      exact (Phylogenetics.mem_treesOn.mp ha))
     have hb' : quartetTreeEquiv.symm b ∈ treesOn q := mem_treesOn_iff.mpr (by
       rw [← taxa_quartetTreeEquiv, Equiv.apply_symm_apply]
-      exact (mem_treesOn_iff'.mp hb))
+      exact (Phylogenetics.mem_treesOn.mp hb))
     have := h _ ha' _ hb' fun h' => hab (quartetTreeEquiv.symm.injective h')
     simpa using this
   · intro h a ha b hb hab
-    refine h (quartetTreeEquiv a) (mem_treesOn_iff'.mpr ?_) (quartetTreeEquiv b)
-      (mem_treesOn_iff'.mpr ?_) fun h' => hab (quartetTreeEquiv.injective h')
+    refine h (quartetTreeEquiv a) (Phylogenetics.mem_treesOn.mpr ?_) (quartetTreeEquiv b)
+      (Phylogenetics.mem_treesOn.mpr ?_) fun h' => hab (quartetTreeEquiv.injective h')
     · rw [taxa_quartetTreeEquiv]
       exact mem_treesOn_iff.mp ha
     · rw [taxa_quartetTreeEquiv]

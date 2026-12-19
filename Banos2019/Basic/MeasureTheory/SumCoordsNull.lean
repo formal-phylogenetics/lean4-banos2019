@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.MeasureTheory.Measure.Haar.Disintegration
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Phylogenetics.ForMathlib.MeasureTheory.HaarPreimage
 
 /-!
 # Null sets pulled back along sums of coordinates
@@ -9,9 +9,9 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 On `(ι → ℝ) × (κ → ℝ)`, with the product of Lebesgue measures, the map
 `x ↦ (∑_{e ∈ A} x₁ e, ∑_{e ∈ B} x₁ e, α + σ ∑_{f ∈ H} x₂ f)` for disjoint nonempty sets `A`, `B` of
 coordinates, a nonempty set `H` and `σ ≠ 0` is affine and onto `ℝ³`, so the preimage of a null set
-is null (`prod_pi_volume_preimage_sum_coords_null`). The linear part is surjective, and a
-surjective linear map pushes a Haar measure to a multiple of a Haar measure
-(`MeasureTheory.ae_comp_linearMap_mem_iff`).
+is null (`prod_pi_volume_preimage_sum_coords_null`). The linear part is surjective, and the
+preimage of a null set under a surjective linear map is null for Haar measures
+(`LinearMap.addHaar_preimage_eq_zero_of_surjective`, of lean4-phylogenetics).
 -/
 
 @[expose] public section
@@ -30,7 +30,6 @@ theorem prod_pi_volume_preimage_sum_coords_null {ι κ : Type*} [Fintype ι] [Fi
         (Measure.pi fun _ : κ => (volume : Measure ℝ)))
       {x | ![∑ e ∈ A, x.1 e, ∑ e ∈ B, x.1 e, α + σ * ∑ f ∈ H, x.2 f] ∈ Z} = 0 := by
   classical
-  obtain ⟨Z₀, hZZ₀, hZ₀m, hZ₀⟩ := exists_measurable_superset_of_null hZ
   -- the linear part of the map
   let φA : ((ι → ℝ) × (κ → ℝ)) →ₗ[ℝ] ℝ := (∑ e ∈ A, LinearMap.proj e) ∘ₗ LinearMap.fst ℝ _ _
   let φB : ((ι → ℝ) × (κ → ℝ)) →ₗ[ℝ] ℝ := (∑ e ∈ B, LinearMap.proj e) ∘ₗ LinearMap.fst ℝ _ _
@@ -54,19 +53,11 @@ theorem prod_pi_volume_preimage_sum_coords_null {ι κ : Type*} [Fintype ι] [Fi
     · simp [Finset.sum_add_distrib, Finset.sum_pi_single', ha₀, hb₀A]
     · simp [Finset.sum_add_distrib, Finset.sum_pi_single', hb₀, ha₀B]
     · simp [Finset.sum_pi_single', hh₀, mul_div_cancel₀ _ hσ]
-  -- the translate of `Z₀` by the constant part is a measurable null set
-  set Z₁ := (fun y => ![0, 0, α] + y) ⁻¹' Z₀ with hZ₁_def
-  have hZ₁m : MeasurableSet Z₁ := hZ₀m.preimage (measurable_const_add _)
-  have hZ₁ : volume Z₁ = 0 := by rw [hZ₁_def, measure_preimage_add]; exact hZ₀
-  have hae := (ae_comp_linearMap_mem_iff L
-    ((Measure.pi fun _ : ι => (volume : Measure ℝ)).prod
-      (Measure.pi fun _ : κ => (volume : Measure ℝ))) volume hLs hZ₁m.compl).2
-    (ae_iff.2 (by simpa using hZ₁))
-  rw [ae_iff] at hae
-  refine measure_mono_null (fun x hx => ?_) hae
-  show ¬ L x ∈ Z₁ᶜ
-  rw [Set.notMem_compl_iff, hZ₁_def, Set.mem_preimage, hL]
-  apply hZZ₀
+  -- the translate of `Z` by the constant part is a null set, and its preimage under `L` is null
+  set Z₁ := (fun y => ![0, 0, α] + y) ⁻¹' Z with hZ₁_def
+  have hZ₁ : volume Z₁ = 0 := by rw [hZ₁_def, measure_preimage_add]; exact hZ
+  refine measure_mono_null (fun x hx => ?_) (L.addHaar_preimage_eq_zero_of_surjective hLs _ volume hZ₁)
+  rw [Set.mem_preimage, hZ₁_def, Set.mem_preimage, hL]
   have e : ![0, 0, α] + ![∑ e ∈ A, x.1 e, ∑ e ∈ B, x.1 e, σ * ∑ f ∈ H, x.2 f] =
       ![∑ e ∈ A, x.1 e, ∑ e ∈ B, x.1 e, α + σ * ∑ f ∈ H, x.2 f] := by
     funext i

@@ -797,7 +797,8 @@ theorem nmscCF_eq_quartetProb (hN : N.IsPhylogenetic) (ht : ∀ e, ¬ N.IsHybrid
     (q : QuartetTree X) :
     nmscCF N θ ρ q = External.AllmanDegnanRhodes2011.quartetProb
       (treeSpeciesTree N hN ht hθ) q := by
-  unfold nmscCF External.AllmanDegnanRhodes2011.quartetProb SpeciesTree.unrootedDist
+  rw [External.AllmanDegnanRhodes2011.quartetProb_eq_sum]
+  unfold nmscCF SpeciesTree.unrootedDist
   simp only [geneTreeDist_eq_rootedDist hN ht hθ hX hρ]
   set σ := treeSpeciesTree N hN ht hθ
   have h : ∀ T : Finset (Finset X),
