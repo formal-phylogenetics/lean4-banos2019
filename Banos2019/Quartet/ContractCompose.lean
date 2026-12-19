@@ -28,6 +28,7 @@ networks have the same concordance factors.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

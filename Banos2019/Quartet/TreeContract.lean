@@ -20,6 +20,7 @@ those of its species tree `treeSpeciesTree`.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (target_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

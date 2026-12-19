@@ -21,6 +21,7 @@ public import Banos2019.Network.Induced
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork
+open Phylogenetics.DirectedMultigraph (target_mem_cycleNodes)
 
 namespace Banos2019
 

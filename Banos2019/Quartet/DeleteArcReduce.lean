@@ -22,6 +22,7 @@ of `C`; both are on `C` only. It satisfies `IsReducible`, its cycles are those o
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes target_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

@@ -20,6 +20,7 @@ the length of the edge from `v` to `u`, which an isomorphism of the unrooted net
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Phylogenetics.NMSC Finset
+open Phylogenetics.DirectedMultigraph (target_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

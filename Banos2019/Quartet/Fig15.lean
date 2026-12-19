@@ -22,6 +22,7 @@ shows that the unrooted network of `q15 a b c` is Figure 15.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes)
 
 namespace Banos2019
 

@@ -19,6 +19,7 @@ of Figure 17.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes target_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

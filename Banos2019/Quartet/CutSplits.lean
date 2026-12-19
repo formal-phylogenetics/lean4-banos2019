@@ -19,6 +19,7 @@ public import Banos2019.Network.Suppress
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes target_mem_cycleNodes)
 
 namespace Banos2019
 

@@ -21,6 +21,7 @@ unrooted network of `q16 a b c` is Figure 16.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes)
 
 namespace Banos2019
 

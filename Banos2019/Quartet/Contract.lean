@@ -27,6 +27,7 @@ module describes it for a single cycle, and `Q₁⊕ = deleteArc Q h`:
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Phylogenetics.NMSC Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes target_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

@@ -57,6 +57,7 @@ The second part concerns `Ñ`, for a network `G` with the properties of `N⁻` (
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

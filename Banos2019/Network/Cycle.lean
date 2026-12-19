@@ -33,6 +33,7 @@ semidirected network alike, so they apply to both.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes target_mem_cycleNodes)
 
 namespace Banos2019
 
@@ -86,15 +87,6 @@ theorem IsCycleOf.cycleNodes_eq {G : DirectedMultigraph V E} {k : ℕ} {v : Fin 
     rcases hC.joins i with ⟨h₁, -⟩ | ⟨-, h₂⟩
     · exact ⟨e i, ⟨i, rfl⟩, Or.inl h₁⟩
     · exact ⟨e i, ⟨i, rfl⟩, Or.inr h₂⟩
-
-/-- The ends of an edge of `C` are nodes of `C`. -/
-theorem source_mem_cycleNodes {G : DirectedMultigraph V E} {C : Set E} {f : E} (hf : f ∈ C) :
-    G.source f ∈ cycleNodes G C :=
-  ⟨f, hf, Or.inl rfl⟩
-
-theorem target_mem_cycleNodes {G : DirectedMultigraph V E} {C : Set E} {f : E} (hf : f ∈ C) :
-    G.target f ∈ cycleNodes G C :=
-  ⟨f, hf, Or.inr rfl⟩
 
 /-- **A node of a cycle is on two distinct edges of it**, when the cycle is not a loop. -/
 theorem IsCycle.exists_ne_of_mem {G : DirectedMultigraph V E} {C : Set E} (hC : IsCycle G C)

@@ -19,6 +19,7 @@ directed along two paths from a *top* node `t` down to `v`:
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes target_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

@@ -29,6 +29,7 @@ This module gives the properties of `S` that `C` keeps.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

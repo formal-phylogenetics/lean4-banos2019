@@ -26,6 +26,7 @@ hybrid block. The hybrid node of the 4-cycle of `Q⁻_s` is then that of `C_v`.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes target_mem_cycleNodes)
 open scoped Classical
 
 namespace Banos2019

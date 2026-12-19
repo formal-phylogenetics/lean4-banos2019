@@ -43,6 +43,7 @@ itself. Its concordance factors are `cf Q θ`, a function on the quartet trees.
 @[expose] public noncomputable section
 
 open Phylogenetics Phylogenetics.RootedNetwork Phylogenetics.NMSC Finset
+open Phylogenetics.DirectedMultigraph (source_mem_cycleNodes target_mem_cycleNodes)
 open Phylogenetics.NMSC.Chain (atRoot atRoot_root atRoot_of_ne)
 open scoped Classical
 
@@ -292,7 +293,7 @@ theorem cf_deleteArc_eq_contract_of_root_notMem (hQ : IsLSAQuartet Q θ) (hcyc :
     rw [ncard_cycleNodes hcyc, hcard, Set.ncard_pair htv]
   have hsrc : ∀ e ∈ C, Q.graph.target e = v → Q.graph.source e = t := by
     intro e he het
-    have hs := source_mem_cycleNodes (G := Q.graph) he
+    have hs : _ ∈ cycleNodes Q.graph _ := source_mem_cycleNodes he
     rw [hS] at hs
     rcases hs with hs | hs
     · exact hs
@@ -467,7 +468,7 @@ theorem shape_of_root_mem (hQ : IsBinaryRootedNetwork Q) (h1 : IsLevelOne Q.grap
       rw [Set.ncard_insert_of_notMem (by simp [hrv, Ne.symm hfr]) (Set.toFinite _),
         Set.ncard_pair (Ne.symm hfsv)]
     have heqS := Set.eq_of_subset_of_ncard_le hsub (by rw [hS3, hne3]) (Set.toFinite _)
-    have ht := target_mem_cycleNodes (G := Q.graph) hfC
+    have ht : _ ∈ cycleNodes Q.graph _ := target_mem_cycleNodes hfC
     rw [← heqS] at ht
     rcases ht with ht | ht | ht
     · exact hnoin f ht
@@ -498,7 +499,7 @@ theorem shape_of_root_mem (hQ : IsBinaryRootedNetwork Q) (h1 : IsLevelOne Q.grap
     by_contra hfC
     exact he₀r ((hf.symm.trans (hK.entry f hfC (hf ▸ hwS))).trans htr)
   have hfs : Q.graph.source f = Q.root := by
-    have hs := source_mem_cycleNodes (G := Q.graph) hfC
+    have hs : _ ∈ cycleNodes Q.graph _ := source_mem_cycleNodes hfC
     rw [hS] at hs
     rcases hs with hs | hs | hs
     · exact hs
@@ -547,7 +548,7 @@ theorem shape_of_root_mem (hQ : IsBinaryRootedNetwork Q) (h1 : IsLevelOne Q.grap
     intro e he hne
     have hev : Q.graph.target e = v := he.elim (fun h => h ▸ ha) fun h => h ▸ hb
     have heC : e ∈ C := mem_of_target_eq_hybrid hQ h1 hcyc hv h2 hev
-    have hs := source_mem_cycleNodes (G := Q.graph) heC
+    have hs : _ ∈ cycleNodes Q.graph _ := source_mem_cycleNodes heC
     rw [hS] at hs
     rcases hs with hs | hs | hs
     · exact hs
@@ -561,7 +562,7 @@ theorem shape_of_root_mem (hQ : IsBinaryRootedNetwork Q) (h1 : IsLevelOne Q.grap
   · rcases he₀ab with rfl | rfl
     · exact Or.inr ⟨rfl, hother b (Or.inr rfl) (Ne.symm hab)⟩
     · exact Or.inl ⟨hother a (Or.inl rfl) hab, rfl⟩
-  · have ht := target_mem_cycleNodes (G := Q.graph) (hrC e he)
+  · have ht : _ ∈ cycleNodes Q.graph _ := target_mem_cycleNodes (hrC e he)
     rw [hS] at ht
     rcases ht with ht | ht | ht
     · exact absurd ht (hnoin e)
@@ -1518,7 +1519,7 @@ theorem top_of_two_cycle (hQ : IsBinaryRootedNetwork Q) (h1 : IsLevelOne Q.graph
     rw [ncard_cycleNodes hcyc, hcard, Set.ncard_pair htv]
   have hsrc : ∀ e ∈ C, Q.graph.target e = v → Q.graph.source e = t := by
     intro e he het
-    have hs := source_mem_cycleNodes (G := Q.graph) he
+    have hs : _ ∈ cycleNodes Q.graph _ := source_mem_cycleNodes he
     rw [hS] at hs
     rcases hs with hs | hs
     · exact hs
